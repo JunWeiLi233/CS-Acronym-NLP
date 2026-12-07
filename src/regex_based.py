@@ -78,6 +78,17 @@ def _definitions(tokens, text):
             yield short_idx, expansion
 
 
+def definition_pairs(tokens):
+    """Return the unfiltered definition pairs found by the regex patterns.
+
+    The public helper is intentionally separate from ``predict``: candidate
+    generation needs every rule proposal, while the BIO predictor must still
+    reject overlapping proposals before assigning labels.
+    """
+    return [((short_index, short_index + 1), long_form)
+            for short_index, long_form in _definitions(tokens, " ".join(tokens))]
+
+
 def _definition_labels(tokens, text):
     abbreviations, long_forms = [], []
     used_positions = set()

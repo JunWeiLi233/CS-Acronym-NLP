@@ -1,7 +1,7 @@
 """Find abbreviations in raw text and say what they stand for.
 
 Usage:
-    python src/predict.py                         # choose a saved CRF from the menu
+    python src/predict.py                         # choose a saved model from the menu
     python src/predict.py --text "We train a convolutional neural network (CNN). The CNN ..."
     python src/predict.py --file paper.txt --model crf        # uses models/crf.pkl
     python src/predict.py --file paper.txt --model rules --show-labels
@@ -29,12 +29,14 @@ def to_records(text, doc_id="input"):
     records = []
     sentences = (sentence for sentence in SENT_SPLIT.split(text.strip()) if sentence.strip())
     for index, sentence in enumerate(sentences):
-        tokens = [token["text"] for token in tokenize(sentence)]
+        parsed = tokenize(sentence)
+        tokens = [token["text"] for token in parsed]
         if tokens:
             records.append({
                 "id": f"{doc_id}-{index}",
                 "doc_id": doc_id,
                 "tokens": tokens,
+                "offsets": [(token["start"], token["end"]) for token in parsed],
                 "labels": [OUTSIDE] * len(tokens),
                 "text": sentence,
             })
@@ -51,20 +53,28 @@ def run_model(records, model_name, model_path=None, with_detector=True):
     return model.predict(records, propagation="all")
 
 
-def glossary(records, preds):
+def glossary(records, preds, links=None, *, hybrid_links=None):
     """Return (abbreviation, long form, definition sentence, first use) rows."""
     definitions = {}
+    hybrid_definitions = {}
     first_uses = {}
-    for sentence_number, (record, labels) in enumerate(zip(records, preds), start=1):
+    for index, (record, labels) in enumerate(zip(records, preds)):
         tokens = record["tokens"]
-        for abbreviation_span, (start, end) in link_pairs(tokens, labels):
-            abbreviation = tokens[abbreviation_span[0]]
-            long_form = " ".join(tokens[start:end])
-            definitions.setdefault(strip_plural(abbreviation), (long_form, sentence_number))
+        pairs = link_pairs(tokens, labels) if links is None else links[index]
+        sources = [(definitions, pairs)]
+        if hybrid_links is not None:
+            sources.append((hybrid_definitions, hybrid_links[index]))
+        sentence_number = index + 1
+        for definitions_by_source, source_pairs in sources:
+            for abbreviation_span, (start, end) in source_pairs:
+                abbreviation = tokens[abbreviation_span[0]]
+                long_form = " ".join(tokens[start:end])
+                definitions_by_source.setdefault(strip_plural(abbreviation), (long_form, sentence_number))
         for token, label in zip(tokens, labels):
             if label == "B-AC":
                 first_uses.setdefault(token, sentence_number)
 
+    definitions.update(hybrid_definitions)
     # Insertion order follows the first labeled mention of each spelling.
     rows = []
     for abbreviation, first_use in first_uses.items():
@@ -73,8 +83,24 @@ def glossary(records, preds):
     return rows
 
 
-def show_predictions(records, model_name, model_path, *, show_labels=False):
-    predictions = run_model(records, model_name, model_path)
+def show_predictions(records, model_name, model_path, *, show_labels=False, show_sources=False):
+    links = None
+    hybrid = None
+    if model_name == "rgcal":
+        from rgcal import MODEL_PATH, acronym_annotations, annotate, load_model
+
+        result = annotate(records, load_model(model_path or MODEL_PATH), propagation="all")
+        predictions, hybrid, links = result["labels"], result["existing"], result["recovered"]
+        if show_sources:
+            print(format_table(
+                ("Sentence", "Token", "Acronym", "Selected source", "Confidence"),
+                ((row["sentence"], row["token_index"] + 1, row["acronym"], row["source"],
+                  f"{row['confidence']:.3f}" if row["confidence"] is not None else "-")
+                 for row in acronym_annotations(records, result)),
+                title="RGCAL acronym annotations", right=(0, 1, 4),
+            ))
+    else:
+        predictions = run_model(records, model_name, model_path)
 
     if show_labels:
         print(format_table(
@@ -85,7 +111,7 @@ def show_predictions(records, model_name, model_path, *, show_labels=False):
         ))
         print()
 
-    rows = glossary(records, predictions)
+    rows = glossary(records, predictions, links, hybrid_links=hybrid)
     if not rows:
         print("No abbreviations found.")
         return
@@ -102,13 +128,14 @@ def show_predictions(records, model_name, model_path, *, show_labels=False):
 
 def run_menu():
     models = {
-        "1": ("Plain CRF", SAVED_CRF_FILENAMES["plain"]),
-        "2": ("CRF + Schwartz–Hearst", SAVED_CRF_FILENAMES["schwartz_hearst"]),
-        "3": ("CRF + Kaggle lexicon", SAVED_CRF_FILENAMES["kaggle_lexicon"]),
+        "1": ("Plain CRF", "crf", SAVED_CRF_FILENAMES["plain"]),
+        "2": ("CRF + Schwartz–Hearst", "crf", SAVED_CRF_FILENAMES["schwartz_hearst"]),
+        "3": ("CRF + Kaggle lexicon", "crf", SAVED_CRF_FILENAMES["kaggle_lexicon"]),
+        "4": ("RGCAL", "rgcal", "rgcal.pkl"),
     }
-    rows = [(option, name) for option, (name, _) in models.items()]
+    rows = [(option, name) for option, (name, _, _) in models.items()]
     rows.append(("0", "Exit"))
-    model_menu = format_table(("Option", "Model"), rows, title="Saved CRF models", right=(0,))
+    model_menu = format_table(("Option", "Model"), rows, title="Saved models", right=(0,))
     input_menu = format_table(
         ("Option", "Input"), ((1, "Enter text"), (2, "Read a text file"), (0, "Back")), right=(0,),
     )
@@ -122,7 +149,7 @@ def run_menu():
             print("Invalid model selection.")
             continue
 
-        name, filename = models[choice]
+        name, model_name, filename = models[choice]
         model_path = MODEL_DIR / filename
         if not model_path.is_file():
             print(f"Saved model file not found: {model_path}")
@@ -146,7 +173,7 @@ def run_menu():
             if not records:
                 print("No text to label.")
                 continue
-            show_predictions(records, "crf", model_path)
+            show_predictions(records, model_name, model_path)
         except (OSError, ValueError) as error:
             print(f"\nError: {error}")
         input("\nPress Enter to continue...")
@@ -164,16 +191,22 @@ def main():
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--text", help="text to analyze")
     src.add_argument("--file", type=Path, help="UTF-8 text file to analyze")
-    ap.add_argument("--model", choices=["rules", "crf"], default="crf", help="prediction model (default: crf)")
-    ap.add_argument("--model-path", default=None, help="CRF model file (default: models/crf.pkl)")
+    ap.add_argument("--model", choices=["rules", "crf", "rgcal"], default="crf",
+                    help="prediction model (default: crf)")
+    ap.add_argument("--model-path", default=None, help="saved CRF or RGCAL model file")
     ap.add_argument("--show-labels", action="store_true", help="show token tags by sentence")
+    ap.add_argument("--show-sources", action="store_true", help="show RGCAL's detector choice per mention")
     args = ap.parse_args()
+    if args.show_sources and args.model != "rgcal":
+        ap.error("--show-sources requires --model rgcal")
 
     text = args.text if args.text is not None else args.file.read_text(encoding="utf-8")
     records = to_records(text)
     if not records:
         sys.exit("No text to label.")
-    show_predictions(records, args.model, args.model_path, show_labels=args.show_labels)
+    show_predictions(
+        records, args.model, args.model_path, show_labels=args.show_labels, show_sources=args.show_sources,
+    )
 
 
 if __name__ == "__main__":

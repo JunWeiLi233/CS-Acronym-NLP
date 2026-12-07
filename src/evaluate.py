@@ -4,24 +4,31 @@
 * Long-form detection: exact match of the B-LF I-LF* span boundaries.
 * Pairing: each distinct (abbreviation, long form) pair is counted once per
   document and is correct only if both strings and their link match gold.
-  Held-out records can carry explicit gold ``pairs``. Existing records use
-  utils.link_pairs for gold and predictions.
+  Gold and predictions can carry explicit ``pairs``. When links are absent,
+  the evaluator infers them with utils.link_pairs.
 * Token-level per-label scores are reported too, for error analysis.
 
-Usage (compare a predictions file against gold):
+Usage:
     python src/evaluate.py --gold dev --pred results/rule_based.dev.jsonl
-where the predictions file has one {"id": ..., "labels": [...]} per line.
+    python src/evaluate.py --gold dev --pred results/comparison.json --system RGCAL
+
+JSONL predictions contain one {"id": ..., "labels": [...]} per line and can
+include a "pairs" list. Use --system to select a system from a comparison report.
 """
 
 import argparse
 import json
+import unicodedata
 from collections import Counter
+from pathlib import Path
 
+from prepare_data import get_spans, tokenize
 from terminal_table import format_table
 from utils import (
     LABELS,
     doc_key,
     format_labeled_tokens,
+    link_pairs,
     load_jsonl,
     load_split,
     pair_strings,
@@ -29,6 +36,12 @@ from utils import (
 )
 
 SPAN_METRICS = (("abbreviation", "Abbreviation"), ("long_form", "Long form"), ("pair", "Pair"))
+METRICS_BY_PROTOCOL = {
+    "bio": SPAN_METRICS,
+    "document-pairs": (("abbreviation", "Acronym type"), ("pair", "Inline pair")),
+    "character-spans": SPAN_METRICS[:2],
+    "token-spans": SPAN_METRICS[:2],
+}
 SCORE_FIELDS = ("precision", "recall", "f1")
 SCORE_HEADERS = ("Precision", "Recall", "F1")
 SPAN_F1_HEADERS = tuple(f"{label} F1" for _, label in SPAN_METRICS)
@@ -54,27 +67,99 @@ def _score_sets(gold, pred):
     return prf(tp, len(pred) - tp, len(gold) - tp)
 
 
-def gold_pair_strings(record):
-    """Return explicit gold links when supplied, otherwise infer legacy links."""
-    if "pairs" not in record:
-        return pair_strings(record["tokens"], record["labels"])
-
-    pairs = record["pairs"]
+def _normalize_pairs(pairs, record_id, *, lowercase=True):
     if not isinstance(pairs, list):
-        raise ValueError(f"pairs for record {record['id']} must be a list")
+        raise ValueError(f"pairs for record {record_id} must be a list")  # noqa: TRY004
     normalized = set()
     for pair in pairs:
         if (not isinstance(pair, (list, tuple)) or len(pair) != 2
                 or not all(isinstance(text, str) for text in pair)):
-            raise ValueError(f"Invalid pair for record {record['id']}: {pair}")
+            raise ValueError(f"Invalid pair for record {record_id}: {pair}")
         abbreviation, long_form = pair
-        normalized.add((abbreviation, long_form.lower()))
+        normalized.add((abbreviation, long_form.lower() if lowercase else long_form))
     return normalized
 
 
-def evaluate(records, predictions):
-    """Score exact token spans and distinct document-level abbreviation pairs."""
+def gold_pair_strings(record):
+    """Return explicit gold links when supplied, otherwise infer legacy links."""
+    if "pairs" not in record:
+        return pair_strings(record["tokens"], record["labels"])
+    return _normalize_pairs(record["pairs"], record["id"])
+
+
+def _document_text(text):
+    """Normalize a type or definition using the AcX comparison protocol."""
+    return tuple(token["text"].casefold() for token in tokenize(unicodedata.normalize("NFKC", text)))
+
+
+def _evaluate_document_pairs(records, predictions, predicted_pairs):
+    gold_types, found_types = set(), set()
+    gold_pairs, found_pairs = set(), set()
+    for index, (record, labels) in enumerate(zip(records, predictions, strict=True)):
+        doc = doc_key(record)
+        tokens = record["tokens"]
+        if len(tokens) != len(labels):
+            raise ValueError(f"Length mismatch in record {record['id']}")
+        types = record.get("acronym_types", [])
+        if not isinstance(types, list) or not all(isinstance(acronym, str) for acronym in types):
+            raise ValueError(f"acronym_types for record {record['id']} must be a list of strings")
+        gold_types.update((doc, _document_text(acronym)) for acronym in types)
+        found_types.update(
+            (doc, _document_text(token))
+            for token, label in zip(tokens, labels, strict=True)
+            if label == "B-AC"
+        )
+        reference = _normalize_pairs(record.get("pairs", []), record["id"], lowercase=False)
+        gold_pairs.update((doc, _document_text(short), _document_text(long)) for short, long in reference)
+        links = predicted_pairs[index] if predicted_pairs is not None else None
+        if links is None:
+            links = [
+                (" ".join(tokens[start:end]), " ".join(tokens[long_start:long_end]))
+                for (start, end), (long_start, long_end) in link_pairs(tokens, labels)
+            ]
+        found_pairs.update((doc, _document_text(short), _document_text(long)) for short, long in links)
+    return {
+        "abbreviation": _score_sets(gold_types, found_types),
+        "pair": _score_sets(gold_pairs, found_pairs),
+        "n_sentences": len(records),
+    }
+
+
+def _evaluate_spans(records, predictions, *, character_offsets):
+    gold_short, gold_long = set(), set()
+    found_short, found_long = set(), set()
+    for index, (record, labels) in enumerate(zip(records, predictions, strict=True)):
+        if len(record["tokens"]) != len(labels):
+            raise ValueError(f"Length mismatch in record {record['id']}")
+        gold_short.update((index, span) for span in get_spans(record, "acronyms"))
+        gold_long.update((index, span) for span in get_spans(record, "long-forms"))
+        abbreviations, long_forms = spans_from_labels(labels)
+        if character_offsets:
+            offsets = get_spans(record, "offsets")
+            if len(offsets) != len(labels):
+                raise ValueError(f"Expected one character offset per token in record {record['id']}")
+            abbreviations = [(offsets[start][0], offsets[end - 1][1]) for start, end in abbreviations]
+            long_forms = [(offsets[start][0], offsets[end - 1][1]) for start, end in long_forms]
+        found_short.update((index, span) for span in abbreviations)
+        found_long.update((index, span) for span in long_forms)
+    return {
+        "abbreviation": _score_sets(gold_short, found_short),
+        "long_form": _score_sets(gold_long, found_long),
+        "n_sentences": len(records),
+    }
+
+
+def evaluate(records, predictions, *, predicted_pairs=None, protocol="bio"):
+    """Score predictions under the selected gold annotation protocol."""
     assert len(records) == len(predictions), "predictions must align with records"
+    if predicted_pairs is not None:
+        assert len(records) == len(predicted_pairs), "predicted pairs must align with records"
+    if protocol == "document-pairs":
+        return _evaluate_document_pairs(records, predictions, predicted_pairs)
+    if protocol in ("character-spans", "token-spans"):
+        return _evaluate_spans(records, predictions, character_offsets=protocol == "character-spans")
+    if protocol != "bio":
+        raise ValueError(f"Unknown scoring protocol {protocol!r}")
     gold_abbreviations, predicted_abbreviations = set(), set()
     gold_long_forms, predicted_long_forms = set(), set()
     gold_document_pairs, predicted_document_pairs = set(), set()
@@ -92,8 +177,10 @@ def evaluate(records, predictions):
 
         document = doc_key(record)
         gold_document_pairs.update((document, pair) for pair in gold_pair_strings(record))
-        predicted_pairs = pair_strings(record["tokens"], predicted_labels)
-        predicted_document_pairs.update((document, pair) for pair in predicted_pairs)
+        links = predicted_pairs[sentence_index] if predicted_pairs is not None else None
+        if links is None:
+            links = pair_strings(record["tokens"], predicted_labels)
+        predicted_document_pairs.update((document, pair) for pair in links)
 
         for gold, predicted in zip(gold_labels, predicted_labels):
             if gold == predicted:
@@ -115,16 +202,16 @@ def evaluate(records, predictions):
     }
 
 
-def format_report(name, scores, token_level=False):
+def format_report(name, scores, token_level=False, *, protocol="bio"):
     rows = []
-    for key, label in SPAN_METRICS:
+    for key, label in METRICS_BY_PROTOCOL[protocol]:
         metric = scores[key]
         rows.append((label, *score_values(metric), metric["tp"], metric["fp"], metric["fn"]))
     tables = [format_table(
         ("Metric", *SCORE_HEADERS, "TP", "FP", "FN"), rows,
         title=f"{name} ({scores['n_sentences']:,} sentences)", right=range(1, 7),
     )]
-    if token_level:
+    if token_level and protocol == "bio":
         tables.append(format_table(
             ("Token label", *SCORE_HEADERS),
             ((label, *score_values(scores["token"][label])) for label in LABELS),
@@ -161,24 +248,69 @@ def dump_errors(records, predictions, path, limit=300):
     print(f"Wrote {written} error examples to {path}")
 
 
+def evaluate_prediction_file(records, path, *, system=None, protocol="bio"):
+    """Score a system's report or a JSONL prediction file against aligned gold records."""
+    if system is None:
+        rows = load_jsonl(path)
+    else:
+        with Path(path).open(encoding="utf-8") as source:
+            report = json.load(source)
+        if not isinstance(report, dict) or not isinstance(report.get("predictions"), list):
+            raise ValueError("Comparison report must contain a predictions list")
+        rows = report["predictions"]
+    if any(not isinstance(row, dict) or "id" not in row for row in rows):
+        raise ValueError("Each prediction must have an id")
+
+    by_id = {str(row["id"]): row for row in rows}
+    missing = [record["id"] for record in records if str(record["id"]) not in by_id]
+    if missing:
+        raise ValueError(f"{len(missing)} gold sentences have no prediction (e.g. {missing[:5]})")
+
+    labels, pairs = [], []
+    for record in records:
+        row = by_id[str(record["id"])]
+        row_labels = row.get("labels")
+        pair_fields = row
+        pair_key = "pairs"
+        if system is not None:
+            if not isinstance(row_labels, dict) or system not in row_labels:
+                raise ValueError(f"Unknown system {system!r} for record {row['id']}")
+            row_labels = row_labels[system]
+            pair_fields = row.get("pairs", {})
+            if not isinstance(pair_fields, dict):
+                raise ValueError(f"Comparison pairs for record {row['id']} must be keyed by system")
+            pair_key = system
+        if not isinstance(row_labels, list):
+            raise TypeError(f"labels for record {row['id']} must be a list")
+        labels.append(row_labels)
+        pairs.append(
+            _normalize_pairs(pair_fields[pair_key], row["id"], lowercase=protocol != "document-pairs")
+            if pair_key in pair_fields else None
+        )
+    return evaluate(records, labels, predicted_pairs=pairs, protocol=protocol)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--gold", default="dev", help="train | dev | all | path to gold .jsonl")
-    ap.add_argument("--pred", required=True, help="predictions .jsonl with id + labels")
+    ap.add_argument("--pred", required=True, help="predictions JSONL or a comparison report")
+    ap.add_argument("--system", help="system name to score from a comparison report")
     ap.add_argument("--data", default=None, help="dataset used for train/dev split")
+    ap.add_argument("--protocol", choices=METRICS_BY_PROTOCOL, default="bio",
+                    help="gold annotation format and scoring rules")
     ap.add_argument("--json", action="store_true", help="output span and pair scores as JSON")
     args = ap.parse_args()
 
-    gold = load_split(args.gold, args.data)
-    preds = {str(r["id"]): r["labels"] for r in load_jsonl(args.pred)}
-    missing = [r["id"] for r in gold if str(r["id"]) not in preds]
-    if missing:
-        raise SystemExit(f"{len(missing)} gold sentences have no prediction (e.g. {missing[:5]})")
-    scores = evaluate(gold, [preds[str(r["id"])] for r in gold])
+    try:
+        gold = load_split(args.gold, args.data)
+        scores = evaluate_prediction_file(gold, args.pred, system=args.system, protocol=args.protocol)
+    except (OSError, TypeError, ValueError) as error:
+        ap.error(str(error))
     if args.json:
-        print(json.dumps({key: scores[key] for key, _ in SPAN_METRICS}, indent=2))
+        print(json.dumps({key: scores[key] for key, _ in METRICS_BY_PROTOCOL[args.protocol]}, indent=2))
     else:
-        print(format_report(f"Evaluation of {args.pred} on {args.gold}", scores, token_level=True))
+        name = args.pred if args.system is None else f"{args.system} from {args.pred}"
+        print(format_report(f"Evaluation of {name} on {args.gold}", scores, token_level=True, protocol=args.protocol))
 
 
 if __name__ == "__main__":

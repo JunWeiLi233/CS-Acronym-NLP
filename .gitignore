@@ -3,5 +3,6 @@ __pycache__/
 !/models/crf-plain.pkl
 !/models/crf-schwartz-hearst.pkl
 !/models/crf-kaggle-lexicon.pkl
+!/models/rgcal.pkl
 results/
 data/processed/pos_cache.json

@@ -244,14 +244,15 @@ def link_pairs(tokens, labels, max_gap=4):
     return pairs
 
 
+def pair_string(tokens, pair):
+    """Normalize one token-span link for comparison."""
+    abbreviation, (start, end) = pair
+    return tokens[abbreviation[0]], " ".join(tokens[start:end]).lower()
+
+
 def pair_strings(tokens, labels):
     """(abbreviation, long form) strings, normalised for comparison."""
-    out = set()
-    for (a, lf) in link_pairs(tokens, labels):
-        ac_text = tokens[a[0]]
-        lf_text = " ".join(tokens[lf[0]:lf[1]]).lower()
-        out.add((ac_text, lf_text))
-    return out
+    return {pair_string(tokens, pair) for pair in link_pairs(tokens, labels)}
 
 
 _LEXICON_CACHE = {}

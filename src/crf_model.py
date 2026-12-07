@@ -65,6 +65,23 @@ class CrfsuiteCRF:
         tagger = self._get_tagger()
         return [tagger.tag(xseq) if xseq else [] for xseq in X]
 
+    def predict_with_marginals(self, X, labels):
+        """Return labels and per-token CRFsuite marginals for ``labels``."""
+        tagger = self._get_tagger()
+        predictions, marginals = [], []
+        for xseq in X:
+            if not xseq:
+                predictions.append([])
+                marginals.append([])
+                continue
+            predicted = list(tagger.tag(xseq))
+            predictions.append(predicted)
+            marginals.append([
+                {label: tagger.marginal(label, index) for label in labels}
+                for index in range(len(predicted))
+            ])
+        return predictions, marginals
+
     def __getstate__(self):
         state = self.__dict__.copy()
         state["_tagger"] = None
@@ -124,6 +141,18 @@ class CRFModel:
         if propagation:
             predictions = propagate(records, predictions, scope=propagation)
         return predictions
+
+    def predict_with_marginals(self, records):
+        """Predict raw BIO labels and CRF token-label marginal probabilities.
+
+        Marginals deliberately precede propagation because copied abbreviation
+        labels do not have a CRF probability at their new token position.
+        """
+        if self.backend != "crfsuite":
+            raise ValueError("CRF marginals require the python-crfsuite backend")
+        from utils import LABELS
+
+        return self.crf.predict_with_marginals(self.featurize(records), LABELS)
 
     def save(self, path):
         path = str(path)
