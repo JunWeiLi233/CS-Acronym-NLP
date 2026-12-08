@@ -1,6 +1,7 @@
-"""Fit RGCAL's long-form boundary correction on SDU only."""
+"""Fit RGCAL's long-form boundary correction."""
 
 import argparse
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -29,8 +30,8 @@ from train_rgcal import (
     gold_document_pairs,
     out_of_fold_candidates,
     save_pickle,
-    sdu_splits,
     training_data_hash,
+    training_splits,
 )
 
 BOUNDARY_REPORT_DIR = REPORT_DIR / "boundaries"
@@ -80,14 +81,17 @@ def trial_rank(trial):
     return trial["regressions"] == 0, trial["f1"], trial["precision"], -trial["changes"], trial["threshold"]
 
 
-def train_boundaries(base_model, model_path, report_dir, cache_root):
+def train_boundaries(base_model, model_path, report_dir, cache_root, *, train_path=None, dev_path=None):
     started = perf_counter()
     model = load_model(base_model)
-    if model["training_data_sha256"] != training_data_hash() or model["crf"].groups != HYBRID_GROUPS:
-        raise ValueError("boundary training requires the bundled SDU hybrid CRF configuration")
+    train, dev = training_splits(train_path, dev_path)
+    dev_hash = hashlib.sha256(dev_path.read_bytes()).hexdigest() if dev_path is not None else None
+    if (model["training_data_sha256"] != training_data_hash(train_path)
+            or model.get("development_data_sha256") != dev_hash
+            or model["crf"].groups != HYBRID_GROUPS):
+        raise ValueError("boundary training requires the checkpoint's training and development data and hybrid CRF")
     model.pop("boundary", None)
 
-    train, dev = sdu_splits()
     cache = cache_root / model.get("detector_training_fingerprint", model["training_fingerprint"])
     _, (oof_labels, _), folds = out_of_fold_candidates(train, cache)
     gold = [reference_links(record) for record in train]
@@ -143,8 +147,15 @@ def main():
     parser.add_argument("--model-out", type=Path, default=MODEL_PATH)
     parser.add_argument("--report-dir", type=Path, default=BOUNDARY_REPORT_DIR)
     parser.add_argument("--cache-dir", type=Path, default=CACHE_DIR)
+    parser.add_argument("--train", type=Path, help="explicit training JSONL")
+    parser.add_argument("--dev", type=Path, help="explicit development JSONL")
     args = parser.parse_args()
-    train_boundaries(args.base_model, args.model_out, args.report_dir, args.cache_dir)
+    if (args.train is None) != (args.dev is None):
+        parser.error("--train and --dev must be supplied together")
+    train_boundaries(
+        args.base_model, args.model_out, args.report_dir, args.cache_dir,
+        train_path=args.train, dev_path=args.dev,
+    )
 
 
 if __name__ == "__main__":

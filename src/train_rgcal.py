@@ -111,11 +111,23 @@ def software_versions():
     return versions
 
 
-def training_data_hash():
-    return hashlib.sha256(SDU_PATH.read_bytes()).hexdigest()
+def training_splits(train_path=None, dev_path=None):
+    if (train_path is None) != (dev_path is None):
+        raise ValueError("Specify both training and development files")
+    if train_path is None:
+        return sdu_splits()
+    train, dev = load_jsonl(train_path), load_jsonl(dev_path)
+    if not train or not dev:
+        raise ValueError("Training and development files must both contain records")
+    reject_evaluation_overlap(train, dev, train_path)
+    return train, dev
 
 
-def cache_key():
+def training_data_hash(train_path=None):
+    return hashlib.sha256((train_path or SDU_PATH).read_bytes()).hexdigest()
+
+
+def cache_key(train_path=None, dev_path=None):
     """Invalidate cached CRF evidence when inputs, dependencies or code change."""
     source = Path(__file__).parent
     modules = (
@@ -124,20 +136,21 @@ def cache_key():
         "crf_model", "features", "pos", "regex_based", "rule_based", "baseline",
         "evaluate", "utils",
     )
-    paths = (SDU_PATH, LEXICON_PATH, CSIT_LEXICON_PATH, *(source / f"{name}.py" for name in modules))
+    data_paths = (train_path, dev_path) if train_path is not None else (SDU_PATH,)
+    paths = (*data_paths, LEXICON_PATH, CSIT_LEXICON_PATH, *(source / f"{name}.py" for name in modules))
     digest = hashlib.sha256(json.dumps(software_versions(), sort_keys=True).encode())
     for path in paths:
         digest.update(hashlib.sha256(path.read_bytes()).digest())
     return digest.hexdigest()
 
 
-def supporting_cache_path(cache_root, folds):
+def supporting_cache_path(cache_root, folds, train_path=None):
     """Keep the CRF evidence reusable across changes to the acronym scorer."""
     source = Path(__file__).parent
     modules = ("rgcal_ensemble", "crf_model", "features", "pos", "rule_based", "utils")
     settings = {"versions": software_versions(), "folds": folds, "crf": SAVED_CRF_SETTINGS}
     digest = hashlib.sha256(json.dumps(settings, sort_keys=True).encode())
-    for path in (SDU_PATH, LEXICON_PATH, CSIT_LEXICON_PATH, *(source / f"{name}.py" for name in modules)):
+    for path in (train_path or SDU_PATH, LEXICON_PATH, CSIT_LEXICON_PATH, *(source / f"{name}.py" for name in modules)):
         digest.update(hashlib.sha256(path.read_bytes()).digest())
     return cache_root / "supporting-crfs" / digest.hexdigest()
 
@@ -405,15 +418,19 @@ def train_detector(train, dev, training, model, supporting_crfs, previous_detect
     return detector, report
 
 
-def train_rgcal(model_path, report_dir, cache_root, *, interactions=False, base_model=None, ensemble=False):
+def train_rgcal(model_path, report_dir, cache_root, *, interactions=False, base_model=None, ensemble=False,
+                train_path=None, dev_path=None):
     started = perf_counter()
-    train, dev = sdu_splits()
+    train, dev = training_splits(train_path, dev_path)
+    train_hash = training_data_hash(train_path)
+    dev_hash = hashlib.sha256(dev_path.read_bytes()).hexdigest() if dev_path is not None else None
     previous_detector = None
     previous_cache = None
     if base_model is not None:
         model = load_model(base_model)
-        if model["training_data_sha256"] != training_data_hash():
-            raise ValueError("the base model must use the same SDU training data")
+        if (model["training_data_sha256"] != train_hash
+                or model.get("development_data_sha256") != dev_hash):
+            raise ValueError("the base model must use the same training and development data")
         crf = model["crf"]
         if crf.backend != "crfsuite" or crf.groups != HYBRID_GROUPS or crf.hparams != SAVED_CRF_SETTINGS:
             raise ValueError("the base model must use the bundled hybrid CRF configuration")
@@ -421,7 +438,7 @@ def train_rgcal(model_path, report_dir, cache_root, *, interactions=False, base_
             previous_detector = acronym_scores(dev, annotate(dev, model)["labels"])
             previous_cache = cache_root / model["detector_training_fingerprint"]
         model.pop("detector", None)
-    fingerprint = cache_key()
+    fingerprint = cache_key(train_path, dev_path)
     cache_dir = cache_root / fingerprint
     training, oof, folds = out_of_fold_candidates(train, cache_dir, previous_cache=previous_cache)
     extra_oof, supporting_crfs = {}, {}
@@ -429,7 +446,7 @@ def train_rgcal(model_path, report_dir, cache_root, *, interactions=False, base_
     if ensemble:
         indices = fold_indices(train)
         extra_oof, supporting_crfs, supporting_report = fit_supporting_crfs(
-            train, indices, supporting_cache_path(cache_root, indices), fit_crf=fit_crf, cached=cached,
+            train, indices, supporting_cache_path(cache_root, indices, train_path), fit_crf=fit_crf, cached=cached,
         )
     detector_training = detector_candidates(train, *oof, extra_crfs=extra_oof)
     supporting_seconds = sum(
@@ -461,7 +478,7 @@ def train_rgcal(model_path, report_dir, cache_root, *, interactions=False, base_
     if len(counts) != 2:
         raise ValueError("RGCAL needs both positive and negative training candidates")
 
-    print("Fitting or loading the full SDU-training hybrid CRF…", flush=True)
+    print("Fitting or loading the full hybrid CRF…", flush=True)
     crf, crf_fit_seconds = cached(cache_dir / "hybrid.pkl", lambda: fit_crf(train, HYBRID_GROUPS))
 
     def dev_candidates():
@@ -488,13 +505,15 @@ def train_rgcal(model_path, report_dir, cache_root, *, interactions=False, base_
     model = {
         "crf": crf, "crf_fit_seconds": crf_fit_seconds, "logistic": full_model,
         "training_fingerprint": fingerprint,
-        "training_data_sha256": training_data_hash(),
+        "training_data_sha256": train_hash,
         "training_seconds": (
             sum(fold["fit_seconds"] + fold["features_seconds"] for fold in folds)
             + crf_fit_seconds + experiments["Full RGCAL"]["selection_seconds"]
         ),
         "software_versions": software_versions(),
     }
+    if dev_hash is not None:
+        model["development_data_sha256"] = dev_hash
     model["detector"], detector_report = train_detector(train, dev, detector_training, model, supporting_crfs)
     detector_report["supporting_crfs"] = supporting_report
     model["supporting_crf_times"] = {
@@ -529,16 +548,20 @@ def main():
     parser.add_argument("--model-out", type=Path, default=MODEL_PATH)
     parser.add_argument("--report-dir", type=Path, default=REPORT_DIR)
     parser.add_argument("--cache-dir", type=Path, default=CACHE_DIR)
+    parser.add_argument("--train", type=Path, help="explicit training JSONL")
+    parser.add_argument("--dev", type=Path, help="explicit development JSONL")
     parser.add_argument("--interactions", action="store_true", help="also measure interactions on dev")
     parser.add_argument("--base-model", type=Path, help="fit only the detector using an existing RGCAL linker")
     parser.add_argument("--ensemble", action="store_true",
                         help="compare detector policies with additional plain and lexicon CRFs")
     args = parser.parse_args()
+    if (args.train is None) != (args.dev is None):
+        parser.error("--train and --dev must be supplied together")
     if args.base_model and args.interactions:
         parser.error("--interactions requires training the linker")
     train_rgcal(
         args.model_out, args.report_dir, args.cache_dir, interactions=args.interactions,
-        base_model=args.base_model, ensemble=args.ensemble,
+        base_model=args.base_model, ensemble=args.ensemble, train_path=args.train, dev_path=args.dev,
     )
 
 

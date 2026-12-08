@@ -338,6 +338,1855 @@
       ],
       "doi": "10.18653/v1/2025.findings-naacl.473",
       "normalized_abstract_sha256": "658bb63ba3bcc0e22021aaf306a0064374a0b5ab8075e4d33bd49d53c9785e4c"
+    },
+    {
+      "doc_id": "2025.findings-acl.392",
+      "url": "https://aclanthology.org/2025.findings-acl.392/",
+      "title": "From Imitation to Introspection: Probing Self-Consciousness in Language Models",
+      "authors": [
+        "Sirui Chen",
+        "Shu Yu",
+        "Shengjie Zhao",
+        "Chaochao Lu"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.392",
+      "normalized_abstract_sha256": "17a5c3b282c7baf446a14161e1cf25b0ce6759cad9ff68d76c8b7fb7a4d7ce06"
+    },
+    {
+      "doc_id": "2025.findings-acl.1193",
+      "url": "https://aclanthology.org/2025.findings-acl.1193/",
+      "title": "Diversification Catalyzes Language Models’ Instruction Generalization To Unseen Semantics",
+      "authors": [
+        "Dylan Zhang",
+        "Justin Wang",
+        "Francois Charton"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.1193",
+      "normalized_abstract_sha256": "a43449fd0e5cddc9a89965f841504773aa0b8373bde3997d6cce4293c77cbae8"
+    },
+    {
+      "doc_id": "2025.findings-acl.256",
+      "url": "https://aclanthology.org/2025.findings-acl.256/",
+      "title": "Packing Analysis: Packing Is More Appropriate for Large Models or Datasets in Supervised Fine-tuning",
+      "authors": [
+        "Shuhe Wang",
+        "Guoyin Wang",
+        "Yizhong Wang",
+        "Jiwei Li",
+        "Eduard Hovy",
+        "Chen Guo"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.256",
+      "normalized_abstract_sha256": "8cc56ece010a23a4b27481fee69ecb6589430db6978a33f322a192f027135b11"
+    },
+    {
+      "doc_id": "2025.findings-acl.505",
+      "url": "https://aclanthology.org/2025.findings-acl.505/",
+      "title": "Structure-adaptive Adversarial Contrastive Learning for Multi-Domain Fake News Detection",
+      "authors": [
+        "Lingwei Wei",
+        "Dou Hu",
+        "Wei Zhou",
+        "Philip S. Yu",
+        "Songlin Hu"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.505",
+      "normalized_abstract_sha256": "257725d48f53f022dd1db2f93dec692150bd6ce472721d3be57e821cdb99395d"
+    },
+    {
+      "doc_id": "2025.findings-acl.721",
+      "url": "https://aclanthology.org/2025.findings-acl.721/",
+      "title": "SafeLawBench: Towards Safe Alignment of Large Language Models",
+      "authors": [
+        "Chuxue Cao",
+        "Han Zhu",
+        "Jiaming Ji",
+        "Qichao Sun",
+        "Zhenghao Zhu",
+        "Wu Yinyu",
+        "Josef Dai",
+        "Yaodong Yang",
+        "Sirui Han",
+        "Yike Guo"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.721",
+      "normalized_abstract_sha256": "cdc214548d077062f7a679a84073f06e5738cd5b7fd8c30ea2bdce999fa0e6d1"
+    },
+    {
+      "doc_id": "2025.findings-acl.213",
+      "url": "https://aclanthology.org/2025.findings-acl.213/",
+      "title": "One-Dimensional Object Detection for Streaming Text Segmentation of Meeting Dialogue",
+      "authors": [
+        "Rui He",
+        "Zhongqing Wang",
+        "Minjie Qiang",
+        "Hongling Wang",
+        "Yifan Zhang",
+        "Hua Xu",
+        "Shuai Fan",
+        "Guodong Zhou"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.213",
+      "normalized_abstract_sha256": "e6c562619aea199235b5064259bfe34e33ea584fd1d2723788c3850e1a0050d1"
+    },
+    {
+      "doc_id": "2025.findings-acl.1345",
+      "url": "https://aclanthology.org/2025.findings-acl.1345/",
+      "title": "M^{2}-TabFact: Multi-Document Multi-Modal Fact Verification with Visual and Textual Representations of Tabular Data",
+      "authors": [
+        "Mingyang Zhou",
+        "Lingyu Zhang",
+        "Sophia Horng",
+        "Maximillian Chen",
+        "Kung-Hsiang Huang",
+        "Shih-Fu Chang"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.1345",
+      "normalized_abstract_sha256": "15d1914c51aa2414669e0f625305a5e29f3a9fcf072a58b434e10ed088ef6104"
+    },
+    {
+      "doc_id": "2025.findings-acl.304",
+      "url": "https://aclanthology.org/2025.findings-acl.304/",
+      "title": "AgentCourt: Simulating Court with Adversarial Evolvable Lawyer Agents",
+      "authors": [
+        "Guhong Chen",
+        "Liyang Fan",
+        "Zihan Gong",
+        "Nan Xie",
+        "Zixuan Li",
+        "Ziqiang Liu",
+        "Chengming Li",
+        "Qiang Qu",
+        "Hamid Alinejad-Rokny",
+        "Shiwen Ni",
+        "Min Yang"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.304",
+      "normalized_abstract_sha256": "45d99d6c2867bea457c7386a2e1e591b7efd22cd0d4ffd17a476b53fd3ea05aa"
+    },
+    {
+      "doc_id": "2025.findings-acl.576",
+      "url": "https://aclanthology.org/2025.findings-acl.576/",
+      "title": "User Behavior Prediction as a Generic, Robust, Scalable, and Low-Cost Evaluation Strategy for Estimating Generalization in LLMs",
+      "authors": [
+        "Sougata Saha",
+        "Monojit Choudhury"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.576",
+      "normalized_abstract_sha256": "ef3c8d0ddf69a8097b20899b38bc673cb6e327902827de47a0a3d23738965737"
+    },
+    {
+      "doc_id": "2025.findings-acl.587",
+      "url": "https://aclanthology.org/2025.findings-acl.587/",
+      "title": "RASPberry: Retrieval-Augmented Monte Carlo Tree Self-Play with Reasoning Consistency for Multi-Hop Question Answering",
+      "authors": [
+        "Baixuan Li",
+        "Yunlong Fan",
+        "Tianyi Ma",
+        "Miao Gao",
+        "Chuanqi Shi",
+        "Zhiqiang Gao"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.587",
+      "normalized_abstract_sha256": "2e9162e564b200676a5bd8fd971fd0d3ad0353fe97218e2bb8a533ad1b635886"
+    },
+    {
+      "doc_id": "2025.findings-acl.94",
+      "url": "https://aclanthology.org/2025.findings-acl.94/",
+      "title": "Event Pattern-Instance Graph: A Multi-Round Role Representation Learning Strategy for Document-Level Event Argument Extraction",
+      "authors": [
+        "Qizhi Wan",
+        "Tao Liu",
+        "Changxuan Wan",
+        "Rong Hu",
+        "Keli Xiao",
+        "Yuxin Shuai"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.94",
+      "normalized_abstract_sha256": "61929a2df481de6b003b9f3a4eafdbcef85f60f85dc5a009b57a333842160f0e"
+    },
+    {
+      "doc_id": "2025.findings-acl.363",
+      "url": "https://aclanthology.org/2025.findings-acl.363/",
+      "title": "MiniELM: A Lightweight and Adaptive Query Rewriting Framework for E-Commerce Search Optimization",
+      "authors": [
+        "Duy A. Nguyen",
+        "Rishi Kesav Mohan",
+        "Shimeng Yang",
+        "Pritom Saha Akash",
+        "Kevin Chen-Chuan Chang"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.363",
+      "normalized_abstract_sha256": "3605166780a1a2680ed62f9f051e7023422474f63b19dc6ff1ce8c67bf296d89"
+    },
+    {
+      "doc_id": "2025.findings-acl.926",
+      "url": "https://aclanthology.org/2025.findings-acl.926/",
+      "title": "Exploring Supervised Approaches to the Detection of Anthropomorphic Language in the Reporting of NLP Venues",
+      "authors": [
+        "Matthew Shardlow",
+        "Ashley Williams",
+        "Charlie Roadhouse",
+        "Filippos Ventirozos",
+        "Piotr Przybyła"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.926",
+      "normalized_abstract_sha256": "7a41c430b8d6323d285bf8c6005ecd97c95dde5df15e5304cd11f9d6bad66f53"
+    },
+    {
+      "doc_id": "2025.findings-acl.874",
+      "url": "https://aclanthology.org/2025.findings-acl.874/",
+      "title": "Low-Rank Interconnected Adaptation across Layers",
+      "authors": [
+        "Yibo Zhong",
+        "Jinman Zhao",
+        "Yao Zhou"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.874",
+      "normalized_abstract_sha256": "65bb980e36003217d0bf8a7e832f7f33d15e1ef0d23b00baf58811445ae265f7"
+    },
+    {
+      "doc_id": "2025.findings-acl.1264",
+      "url": "https://aclanthology.org/2025.findings-acl.1264/",
+      "title": "EnSToM: Enhancing Dialogue Systems with Entropy-Scaled Steering Vectors for Topic Maintenance",
+      "authors": [
+        "Heejae Suh",
+        "Yejin Jeon",
+        "Deokhyung Kang",
+        "Taehee Park",
+        "Yejin Min",
+        "Gary Lee"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.1264",
+      "normalized_abstract_sha256": "1bdf1c5ba0c6d490003337f6c7486d615dacbb4688820dfd2c0305df860fb163"
+    },
+    {
+      "doc_id": "2025.findings-acl.90",
+      "url": "https://aclanthology.org/2025.findings-acl.90/",
+      "title": "Systematic Generalization in Language Models Scales with Information Entropy",
+      "authors": [
+        "Sondre Wold",
+        "Lucas Georges Gabriel Charpentier",
+        "Étienne Simon"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.90",
+      "normalized_abstract_sha256": "4642e200d6bf576286e1ecf8dbd0dbf62df547a7776bebef1ad312918a32a43f"
+    },
+    {
+      "doc_id": "2025.findings-acl.930",
+      "url": "https://aclanthology.org/2025.findings-acl.930/",
+      "title": "Process-based Self-Rewarding Language Models",
+      "authors": [
+        "Shimao Zhang",
+        "Xiao Liu",
+        "Xin Zhang",
+        "Junxiao Liu",
+        "Zheheng Luo",
+        "Shujian Huang",
+        "Yeyun Gong"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.930",
+      "normalized_abstract_sha256": "d24f95b9276cbc06ebaa185f988f66b10666682c94d9b1ebf9524bd0709ce6ce"
+    },
+    {
+      "doc_id": "2025.findings-acl.862",
+      "url": "https://aclanthology.org/2025.findings-acl.862/",
+      "title": "Debate4MATH: Multi-Agent Debate for Fine-Grained Reasoning in Math",
+      "authors": [
+        "Shaowei Zhang",
+        "Deyi Xiong"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.862",
+      "normalized_abstract_sha256": "755e47881ed6470a081876078dc274e767c927552276a842104c0b5d7838a4b2"
+    },
+    {
+      "doc_id": "2025.findings-acl.765",
+      "url": "https://aclanthology.org/2025.findings-acl.765/",
+      "title": "Benchmarking Query-Conditioned Natural Language Inference",
+      "authors": [
+        "Marc E. Canby",
+        "Xinchi Chen",
+        "Xing Niu",
+        "Jifan Chen",
+        "Bonan Min",
+        "Sergul Aydore",
+        "Vittorio Castelli"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.765",
+      "normalized_abstract_sha256": "4320bfde6653f74fa595c691e1073343e2f6117a17fa1a4625eb67d7a676934d"
+    },
+    {
+      "doc_id": "2025.findings-acl.583",
+      "url": "https://aclanthology.org/2025.findings-acl.583/",
+      "title": "CitaLaw: Enhancing LLM with Citations in Legal Domain",
+      "authors": [
+        "Kepu Zhang",
+        "Weijie Yu",
+        "Sunhao Dai",
+        "Jun Xu"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.583",
+      "normalized_abstract_sha256": "786ae78ad3241b901eec63a7b98657979a6d4c24f6baddd55e6b1b57c3b46383"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.450",
+      "url": "https://aclanthology.org/2025.findings-emnlp.450/",
+      "title": "SafeInt: Shielding Large Language Models from Jailbreak Attacks via Safety-Aware Representation Intervention",
+      "authors": [
+        "Jiaqi Wu",
+        "Chen Chen",
+        "Chunyan Hou",
+        "Xiaojie Yuan"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.450",
+      "normalized_abstract_sha256": "0d52c55c7028f58aa866957d7ea9a86d916ace7885e599bf9d2b18438875a5cf"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.702",
+      "url": "https://aclanthology.org/2025.findings-emnlp.702/",
+      "title": "Can LLMs Truly Plan? A Comprehensive Evaluation of Planning Capabilities",
+      "authors": [
+        "Gayeon Jung",
+        "HyeonSeok Lim",
+        "Minjun Kim",
+        "Joon-ho Lim",
+        "KyungTae Lim",
+        "Hansaem Kim"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.702",
+      "normalized_abstract_sha256": "cdc4448cc94eff061de9e03fc9fda039125c0b0ee82a7248e0eae7e95c49d4cc"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.1064",
+      "url": "https://aclanthology.org/2025.findings-emnlp.1064/",
+      "title": "More Documents, Same Length: Isolating the Challenge of Multiple Documents in RAG",
+      "authors": [
+        "Shahar Levy",
+        "Nir Mazor",
+        "Lihi Shalmon",
+        "Michael Hassid",
+        "Gabriel Stanovsky"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.1064",
+      "normalized_abstract_sha256": "cea82aa650d6dfed571898ed204444feb2f447ac224a5379356e75a5088f3730"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.455",
+      "url": "https://aclanthology.org/2025.findings-emnlp.455/",
+      "title": "SalaMAnder: Shapley-based Mathematical Expression Attribution and Metric for Chain-of-Thought Reasoning",
+      "authors": [
+        "Yue Xin",
+        "Chen Shen",
+        "Shaotian Yan",
+        "Xiaosong Yuan",
+        "Yaoming Wang",
+        "Xiaofeng Zhang",
+        "Chenxi Huang",
+        "Jieping Ye"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.455",
+      "normalized_abstract_sha256": "011e3b9e98aed5d40246addbe99d2864f35c2e6c00d0ff7f068e4cb528121698"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.820",
+      "url": "https://aclanthology.org/2025.findings-emnlp.820/",
+      "title": "Dropping Experts, Recombining Neurons: Retraining-Free Pruning for Sparse Mixture-of-Experts LLMs",
+      "authors": [
+        "Yixiao Zhou",
+        "Ziyu Zhao",
+        "Dongzhou Cheng",
+        "Zhiliang Wu",
+        "Jie Gui",
+        "Yi Yang",
+        "Fei Wu",
+        "Yu Cheng",
+        "Hehe Fan"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.820",
+      "normalized_abstract_sha256": "20f8b3f32f6f1f8095b1b94a9b7ea627d5ed0b68d5866b9d7fe26fe82240a083"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.1324",
+      "url": "https://aclanthology.org/2025.findings-emnlp.1324/",
+      "title": "Exploring Context Strategies in LLMs for Discourse-Aware Machine Translation",
+      "authors": [
+        "Ritvik Choudhary",
+        "Rem Hida",
+        "Masaki Hamada",
+        "Hayato Futami",
+        "Toshiyuki Sekiya"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.1324",
+      "normalized_abstract_sha256": "0bb0f59df32097ac1d0e60f300e3c0c14ec38d04907a7c84d4ecacc7c9d58612"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.1125",
+      "url": "https://aclanthology.org/2025.findings-emnlp.1125/",
+      "title": "You Only Use Reactive Attention Slice When Retrieving From Long Context",
+      "authors": [
+        "Yun Joon Soh",
+        "Hanxian Huang",
+        "Yuandong Tian",
+        "Jishen Zhao"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.1125",
+      "normalized_abstract_sha256": "4085c486f40dd0d21487c0ac74fa3e42ee343aa5b31abf169d72774b0b9d71b6"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.277",
+      "url": "https://aclanthology.org/2025.findings-emnlp.277/",
+      "title": "Interesting Culture: Social Relation Recognition from Videos via Culture De-confounding",
+      "authors": [
+        "Yuxuan Zhang",
+        "Yangfu Zhu",
+        "Haorui Wang",
+        "Bin Wu"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.277",
+      "normalized_abstract_sha256": "420b4392dbf3a142c010a85f87f398ccca6252bb2795446197abe9bd2a70bfdf"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.32",
+      "url": "https://aclanthology.org/2025.findings-emnlp.32/",
+      "title": "Exploring Model Kinship for Merging Large Language Models",
+      "authors": [
+        "Yedi Hu",
+        "Yunzhi Yao",
+        "Ningyu Zhang",
+        "Huajun Chen",
+        "Shumin Deng"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.32",
+      "normalized_abstract_sha256": "c27146bbccb3e71be2cecf7a81a674a24b1e01d26e8d3c9d70f52e04a8e975f3"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.1214",
+      "url": "https://aclanthology.org/2025.findings-emnlp.1214/",
+      "title": "Explaining novel senses using definition generation with open language models",
+      "authors": [
+        "Mariia Fedorova",
+        "Andrey Kutuzov",
+        "Francesco Periti",
+        "Yves Scherrer"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.1214",
+      "normalized_abstract_sha256": "923334ac72942c305c3fb80cca593819ae37f18078cd9378c77ed4f8e37ec57d"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.418",
+      "url": "https://aclanthology.org/2025.findings-emnlp.418/",
+      "title": "Token Knowledge: A New Perspective For Knowledge in Large Language Models",
+      "authors": [
+        "Jieyong Wang",
+        "Chunyao Song",
+        "Tingjian Ge"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.418",
+      "normalized_abstract_sha256": "523e684733659dd8f1d840b4aaf05bf947a18ad76dec1fa29d752a5838520f97"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.738",
+      "url": "https://aclanthology.org/2025.findings-emnlp.738/",
+      "title": "LoRA-PAR: A Flexible Dual-System LoRA Partitioning Approach to Efficient LLM Fine-Tuning",
+      "authors": [
+        "Yining Huang",
+        "Bin Li",
+        "Keke Tang",
+        "Meilian Chen"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.738",
+      "normalized_abstract_sha256": "9e920f9e3b38a728401d583b840000871d86acbbe2bc944d6aa366e51d887cb6"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.308",
+      "url": "https://aclanthology.org/2025.findings-emnlp.308/",
+      "title": "E-Verify: A Paradigm Shift to Scalable Embedding-based Factuality Verification",
+      "authors": [
+        "Zeyang Liu",
+        "Jingfeng Xue",
+        "Xiuqi Yang",
+        "Wenbiao Du",
+        "Jiarun Fu",
+        "Junbao Chen",
+        "Wenjie Guo",
+        "Yong Wang"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.308",
+      "normalized_abstract_sha256": "86d10b35c507e454c10e8acef0335e8918b532788b14e59599806514d3a9928f"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.566",
+      "url": "https://aclanthology.org/2025.findings-emnlp.566/",
+      "title": "GenPTQ: Green Post-Training Quantization for Large-Scale ASR Models with Mixed-Precision Bit Allocation",
+      "authors": [
+        "Beom Jin Kang",
+        "Hyun Kim"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.566",
+      "normalized_abstract_sha256": "82a62e26cdaa23b28c3b983f66ad363f2f42956f7d73b73c5ebcd3f3888e4f95"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.567",
+      "url": "https://aclanthology.org/2025.findings-emnlp.567/",
+      "title": "“Where Does This Strange Smell Come from?”: Enabling Conversational Interfaces for Artificial Olfaction",
+      "authors": [
+        "Xueyi Zhou",
+        "Qi Lu",
+        "Dong-Kyu Chae"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.567",
+      "normalized_abstract_sha256": "834ad510b1aed245565263702b49bde92d534a14e71e32a0c9cf66c93861b795"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.527",
+      "url": "https://aclanthology.org/2025.findings-emnlp.527/",
+      "title": "Bold Claims or Self-Doubt? Factuality Hallucination Type Detection via Belief State",
+      "authors": [
+        "Dongyu Zhang",
+        "Qingqing Hong",
+        "Bingxuan Hou",
+        "Jiayi Lin",
+        "Chenyang Zhang",
+        "Jialin Li",
+        "Junli Wang"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.527",
+      "normalized_abstract_sha256": "da9aa5bebab2e3f581f36290f6e9f756d7db74b356d818ecda70b03ccab5e6a6"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.943",
+      "url": "https://aclanthology.org/2025.findings-emnlp.943/",
+      "title": "KurTail : Kurtosis-based LLM Quantization",
+      "authors": [
+        "Mohammad Sadegh Akhondzadeh",
+        "Aleksandar Bojchevski",
+        "Evangelos Eleftheriou",
+        "Martino Dazzi"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.943",
+      "normalized_abstract_sha256": "4926cfb0c29b23c16b221ccd817bcc13de868d587a0d93feff0d937c8b30ae76"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.252",
+      "url": "https://aclanthology.org/2025.findings-emnlp.252/",
+      "title": "Dynamic Simulation Framework for Disinformation Dissemination and Correction With Social Bots",
+      "authors": [
+        "Boyu Qiao",
+        "Kun Li",
+        "Wei Zhou",
+        "Songlin Hu"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.252",
+      "normalized_abstract_sha256": "90d2b6770d166205ef06460c818731de45935e0973685dfd4fc87021aafb49c6"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.1262",
+      "url": "https://aclanthology.org/2025.findings-emnlp.1262/",
+      "title": "Spiral of Silence in Large Language Model Agents",
+      "authors": [
+        "Mingze Zhong",
+        "Meng Fang",
+        "Zijing Shi",
+        "Yuxuan Huang",
+        "Shunfeng Zheng",
+        "Yali Du",
+        "Ling Chen",
+        "Jun Wang"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.1262",
+      "normalized_abstract_sha256": "e3ef9eb8b7f6a4dc545a17625956b2f1ce910170cbc987dc1b54d49a6e658bb6"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.148",
+      "url": "https://aclanthology.org/2025.findings-emnlp.148/",
+      "title": "Automating eHMI Action Design with LLMs for Automated Vehicle Communication",
+      "authors": [
+        "Ding Xia",
+        "Xinyue Gui",
+        "Fan Gao",
+        "Dongyuan Li",
+        "Mark Colley",
+        "Takeo Igarashi"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.148",
+      "normalized_abstract_sha256": "35fddd8bf096c6080564ccc9608c30d985af4ba6be7e446006b941538c8370b4"
+    },
+    {
+      "doc_id": "2025.findings-naacl.444",
+      "url": "https://aclanthology.org/2025.findings-naacl.444/",
+      "title": "UCL-Bench: A Chinese User-Centric Legal Benchmark for Large Language Models",
+      "authors": [
+        "Ruoli Gan",
+        "Duanyu Feng",
+        "Chen Zhang",
+        "Zhihang Lin",
+        "Haochen Jia",
+        "Hao Wang",
+        "Zhenyang Cai",
+        "Lei Cui",
+        "Qianqian Xie",
+        "Jimin Huang",
+        "Benyou Wang"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.444",
+      "normalized_abstract_sha256": "0d01ebb06bed5c9a743cc3bfe2977efe288f43a00bec054586fe0ee031575dad"
+    },
+    {
+      "doc_id": "2025.findings-naacl.336",
+      "url": "https://aclanthology.org/2025.findings-naacl.336/",
+      "title": "Dynamic Strategy Planning for Efficient Question Answering with Large Language Models",
+      "authors": [
+        "Tanmay Parekh",
+        "Pradyot Prakash",
+        "Alexander Radovic",
+        "Akshay Shekher",
+        "Denis Savenkov"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.336",
+      "normalized_abstract_sha256": "d8fed8615e67ad3475c3c93b00ba3d4dee7b577c1f40598c5725c89001ec687d"
+    },
+    {
+      "doc_id": "2025.findings-naacl.378",
+      "url": "https://aclanthology.org/2025.findings-naacl.378/",
+      "title": "AutoBreach: Universal and Adaptive Jailbreaking with Efficient Wordplay-Guided Optimization via Multi-LLMs",
+      "authors": [
+        "Jiawei Chen",
+        "Xiao Yang",
+        "Zhengwei Fang",
+        "Yu Tian",
+        "Yinpeng Dong",
+        "Zhaoxia Yin",
+        "Hang Su"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.378",
+      "normalized_abstract_sha256": "018deb30f2efd412b8679c4c3a9dbdcc7e18f103f2f7feb004ae58b842dd6bbb"
+    },
+    {
+      "doc_id": "2025.findings-naacl.263",
+      "url": "https://aclanthology.org/2025.findings-naacl.263/",
+      "title": "Swan and ArabicMTEB: Dialect-Aware, Arabic-Centric, Cross-Lingual, and Cross-Cultural Embedding Models and Benchmarks",
+      "authors": [
+        "Gagan Bhatia",
+        "El Moatez Billah Nagoudi",
+        "Abdellah El Mekki",
+        "Fakhraddin Alwajih",
+        "Muhammad Abdul-Mageed"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.263",
+      "normalized_abstract_sha256": "6485b3c9fa06984ff1b05152c2f36407e91aa7c3f6ce1787d2eadbe54b21a2f7"
+    },
+    {
+      "doc_id": "2025.findings-naacl.423",
+      "url": "https://aclanthology.org/2025.findings-naacl.423/",
+      "title": "Features that Make a Difference: Leveraging Gradients for Improved Dictionary Learning",
+      "authors": [
+        "Jeffrey Olmo",
+        "Jared Wilson",
+        "Max Forsey",
+        "Bryce Hepner",
+        "Thomas Vincent Howe",
+        "David Wingate"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.423",
+      "normalized_abstract_sha256": "1e9fd25b5e730a1981d018dcb6ca815cd2ca323138248c27d9619f50c9285d01"
+    },
+    {
+      "doc_id": "2025.findings-naacl.441",
+      "url": "https://aclanthology.org/2025.findings-naacl.441/",
+      "title": "CLERC: A Dataset for U. S. Legal Case Retrieval and Retrieval-Augmented Analysis Generation",
+      "authors": [
+        "Abe Bohan Hou",
+        "Orion Weller",
+        "Guanghui Qin",
+        "Eugene Yang",
+        "Dawn Lawrie",
+        "Nils Holzenberger",
+        "Andrew Blair-Stanek",
+        "Benjamin Van Durme"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.441",
+      "normalized_abstract_sha256": "53e23351023349acdf7e4bd704718a2ee4b549bfec00b71eed458a6abbb3f7c4"
+    },
+    {
+      "doc_id": "2025.findings-naacl.377",
+      "url": "https://aclanthology.org/2025.findings-naacl.377/",
+      "title": "Guideline Compliance in Task-Oriented Dialogue: The Chained Prior Approach",
+      "authors": [
+        "Xiangyu Wen",
+        "Jianyuan Zhong",
+        "Zhijian Xu",
+        "Qiang Xu"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.377",
+      "normalized_abstract_sha256": "700d470358140bf2468d0b171530b97c42c3dbe52150b29a81acc610c0569bd8"
+    },
+    {
+      "doc_id": "2025.findings-naacl.69",
+      "url": "https://aclanthology.org/2025.findings-naacl.69/",
+      "title": "Self-Training Large Language Models for Tool-Use Without Demonstrations",
+      "authors": [
+        "Ne Luo",
+        "Aryo Pradipta Gema",
+        "Xuanli He",
+        "Emile Van Krieken",
+        "Pietro Lesci",
+        "Pasquale Minervini"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.69",
+      "normalized_abstract_sha256": "bc463855f185fc873d6efcdb2b75c4290b8da3c3d3df84d53e54d108f1833b2e"
+    },
+    {
+      "doc_id": "2025.findings-naacl.276",
+      "url": "https://aclanthology.org/2025.findings-naacl.276/",
+      "title": "Contextual Metric Meta-Evaluation by Measuring Local Metric Accuracy",
+      "authors": [
+        "Athiya Deviyani",
+        "Fernando Diaz"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.276",
+      "normalized_abstract_sha256": "7b0f1cd27cf7494720fe22766808d5c11d0064b76567a97904e89631c255ca13"
+    },
+    {
+      "doc_id": "2025.findings-naacl.173",
+      "url": "https://aclanthology.org/2025.findings-naacl.173/",
+      "title": "Emo3D: Metric and Benchmarking Dataset for 3D Facial Expression Generation from Emotion Description",
+      "authors": [
+        "Mahshid Dehghani",
+        "Amirahmad Shafiee",
+        "Ali Shafiei",
+        "Neda Fallah",
+        "Farahmand Alizadeh",
+        "Mohammad Mehdi Gholinejad",
+        "Hamid Behroozi",
+        "Jafar Habibi",
+        "Ehsaneddin Asgari"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.173",
+      "normalized_abstract_sha256": "04937e7bec5a6eb5d20262c6e79e7323117e8f985569ce3c02ed574a800c5048"
+    },
+    {
+      "doc_id": "2025.findings-naacl.77",
+      "url": "https://aclanthology.org/2025.findings-naacl.77/",
+      "title": "Intrinsic Model Weaknesses: How Priming Attacks Unveil Vulnerabilities in Large Language Models",
+      "authors": [
+        "Yuyi Huang",
+        "Runzhe Zhan",
+        "Derek F. Wong",
+        "Lidia S. Chao",
+        "Ailin Tao"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.77",
+      "normalized_abstract_sha256": "356f42b4368ac2b5d479b72874ecd2c395c0a1e9575efa2db9a5da5f06c84b0a"
+    },
+    {
+      "doc_id": "2025.findings-naacl.217",
+      "url": "https://aclanthology.org/2025.findings-naacl.217/",
+      "title": "Improve Decoding Factuality by Token-wise Cross Layer Entropy of Large Language Models",
+      "authors": [
+        "Jialiang Wu",
+        "Yi Shen",
+        "Sijia Liu",
+        "Yi Tang",
+        "Sen Song",
+        "Xiaoyi Wang",
+        "Longjun Cai"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.217",
+      "normalized_abstract_sha256": "4d0296f93e0f299a35e0a5f626a468abc9e40096f60f2beb32c316c0d640d2a0"
+    },
+    {
+      "doc_id": "2025.findings-naacl.42",
+      "url": "https://aclanthology.org/2025.findings-naacl.42/",
+      "title": "Joint Learning Event-Specific Probe and Argument Library with Differential Optimization for Document-Level Multi-Event Extraction",
+      "authors": [
+        "Jianpeng Hu",
+        "Chao Xue",
+        "Chunqing Yu",
+        "JiaCheng Xu",
+        "Chengxiang Tan"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.42",
+      "normalized_abstract_sha256": "1f26f10362475261c79566d4c2f3479bd8a4c5b5ebb34a475eba0e5691cdba0b"
+    },
+    {
+      "doc_id": "2025.findings-naacl.168",
+      "url": "https://aclanthology.org/2025.findings-naacl.168/",
+      "title": "Language Modeling with Editable External Knowledge",
+      "authors": [
+        "Belinda Z. Li",
+        "Emmy Liu",
+        "Alexis Ross",
+        "Abbas Zeitoun",
+        "Graham Neubig",
+        "Jacob Andreas"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.168",
+      "normalized_abstract_sha256": "b21ae8e99a84889f7920e7ec9121ffb2b5339ce88c0d1affa19052dc55133e64"
+    },
+    {
+      "doc_id": "2025.findings-naacl.326",
+      "url": "https://aclanthology.org/2025.findings-naacl.326/",
+      "title": "Tuning-Free Personalized Alignment via Trial-Error-Explain In-Context Learning",
+      "authors": [
+        "Hyundong Justin Cho",
+        "Karishma Sharma",
+        "Nicolaas Paul Jedema",
+        "Leonardo F. R. Ribeiro",
+        "Jonathan May",
+        "Alessandro Moschitti"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.326",
+      "normalized_abstract_sha256": "aa5ec4bbd689f0efc90d6024d30e08ae7b054479cba6637f123f2898677a2a3a"
+    },
+    {
+      "doc_id": "2025.findings-naacl.344",
+      "url": "https://aclanthology.org/2025.findings-naacl.344/",
+      "title": "M-IFEval: Multilingual Instruction-Following Evaluation",
+      "authors": [
+        "Antoine Dussolle",
+        "Andrea Cardeña Díaz",
+        "Shota Sato",
+        "Peter Devine"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.344",
+      "normalized_abstract_sha256": "581e788d33695ae1fb301bd8d1178a763fa6dd853d7506cfe24398628b3dff26"
+    },
+    {
+      "doc_id": "2025.findings-naacl.403",
+      "url": "https://aclanthology.org/2025.findings-naacl.403/",
+      "title": "BanTH: A Multi-label Hate Speech Detection Dataset for Transliterated Bangla",
+      "authors": [
+        "Fabiha Haider",
+        "Fariha Tanjim Shifat",
+        "Md Farhan Ishmam",
+        "Md Sakib Ul Rahman Sourove",
+        "Deeparghya Dutta Barua",
+        "Md Fahim",
+        "Md Farhad Alam Bhuiyan"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.403",
+      "normalized_abstract_sha256": "8149364fdb44e5c5eee00c69da732228f3a4195e643611a48eed4499c34450f4"
+    },
+    {
+      "doc_id": "2025.findings-naacl.192",
+      "url": "https://aclanthology.org/2025.findings-naacl.192/",
+      "title": "Mitigating Hallucinations in Multimodal Spatial Relations through Constraint-Aware Prompting",
+      "authors": [
+        "Jiarui Wu",
+        "Zhuo Liu",
+        "Hangfeng He"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.192",
+      "normalized_abstract_sha256": "21d5ec86677aa031750c6fd76ce5e92bb33b36e9832f38f184a842dc28e77973"
+    },
+    {
+      "doc_id": "2025.findings-naacl.239",
+      "url": "https://aclanthology.org/2025.findings-naacl.239/",
+      "title": "GPT-NER: Named Entity Recognition via Large Language Models",
+      "authors": [
+        "Shuhe Wang",
+        "Xiaofei Sun",
+        "Xiaoya Li",
+        "Rongbin Ouyang",
+        "Fei Wu",
+        "Tianwei Zhang",
+        "Jiwei Li",
+        "Guoyin Wang",
+        "Chen Guo"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.239",
+      "normalized_abstract_sha256": "19c8148a1c8622e7fa3bd21bf8d850a784edd9af99fe8c2bee5c39d024b2cf6a"
+    },
+    {
+      "doc_id": "2025.findings-naacl.130",
+      "url": "https://aclanthology.org/2025.findings-naacl.130/",
+      "title": "DiVISe: Direct Visual-Input Speech Synthesis Preserving Speaker Characteristics And Intelligibility",
+      "authors": [
+        "Yifan Liu",
+        "Yu Fang",
+        "Zhouhan Lin"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.130",
+      "normalized_abstract_sha256": "fa2be3eff244a3091ce6cf83c7d37f1864a0e525480fd713d1a03630ef8fbbfb"
+    },
+    {
+      "doc_id": "2025.findings-acl.919",
+      "url": "https://aclanthology.org/2025.findings-acl.919/",
+      "title": "Transparentize the Internal and External Knowledge Utilization in LLMs with Trustworthy Citation",
+      "authors": [
+        "Jiajun Shen",
+        "Tong Zhou",
+        "Yubo Chen",
+        "Delai Qiu",
+        "Shengping Liu",
+        "Kang Liu",
+        "Jun Zhao"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.919",
+      "normalized_abstract_sha256": "514d11a8e90d179bcb01175c54593783648c94f7b8c7d68e7059baec37690849"
+    },
+    {
+      "doc_id": "2025.findings-acl.314",
+      "url": "https://aclanthology.org/2025.findings-acl.314/",
+      "title": "MARK: Multi-agent Collaboration with Ranking Guidance for Text-attributed Graph Clustering",
+      "authors": [
+        "Yiwei Fu",
+        "Yuxing Zhang",
+        "Chunchun Chen",
+        "Jianwen Ma",
+        "Quan Yuan",
+        "Rong-Cheng Tu",
+        "Xinli Huang",
+        "Wei Ye",
+        "Xiao Luo",
+        "Minghua Deng"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.314",
+      "normalized_abstract_sha256": "539f8376606131a2133c129c91c3f8eab8c2c65d81355506323512069752c0b4"
+    },
+    {
+      "doc_id": "2025.findings-acl.383",
+      "url": "https://aclanthology.org/2025.findings-acl.383/",
+      "title": "Self-Rewarding Large Vision-Language Models for Optimizing Prompts in Text-to-Image Generation",
+      "authors": [
+        "Hongji Yang",
+        "Yucheng Zhou",
+        "Wencheng Han",
+        "Jianbing Shen"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.383",
+      "normalized_abstract_sha256": "c305ad7bee4d99a35331b5f334e8e7d8b845a177391eb605e679d1e3778ed787"
+    },
+    {
+      "doc_id": "2025.findings-acl.243",
+      "url": "https://aclanthology.org/2025.findings-acl.243/",
+      "title": "Arbiters of Ambivalence: Challenges of using LLMs in No-Consensus tasks",
+      "authors": [
+        "Bhaktipriya Radharapu",
+        "Manon Revel",
+        "Megan Ung",
+        "Sebastian Ruder",
+        "Adina Williams"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.243",
+      "normalized_abstract_sha256": "d684d1ad270f94eaa51947684e716f93db20f8e103aafedfec56633e60ed20a9"
+    },
+    {
+      "doc_id": "2025.findings-acl.1281",
+      "url": "https://aclanthology.org/2025.findings-acl.1281/",
+      "title": "Let’s Fuse Step by Step: A Generative Fusion Decoding Algorithm with LLMs for Robust and Instruction-Aware ASR and OCR",
+      "authors": [
+        "Chan-Jan Hsu",
+        "Yi-Chang Chen",
+        "Feng-Ting Liao",
+        "Pei-Chen Ho",
+        "Yu-Hsiang Wang",
+        "Po-Chun Hsu",
+        "Da-shan Shiu"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.1281",
+      "normalized_abstract_sha256": "4751efd62139e555e7139a5215ee3ab6801e23aa5ddfacf7d294842b267a234b"
+    },
+    {
+      "doc_id": "2025.findings-acl.22",
+      "url": "https://aclanthology.org/2025.findings-acl.22/",
+      "title": "ASTRO: Automatic Strategy Optimization For Non-Cooperative Dialogues",
+      "authors": [
+        "Yikuan Hu",
+        "Chen Huang",
+        "Wenqiang Lei"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.22",
+      "normalized_abstract_sha256": "8775ef48083bb1f516b94bfa38f4932cea341245d4e92fbc2ea30d32b0558a62"
+    },
+    {
+      "doc_id": "2025.findings-acl.867",
+      "url": "https://aclanthology.org/2025.findings-acl.867/",
+      "title": "LLM-based Translation Inference with Iterative Bilingual Understanding",
+      "authors": [
+        "Andong Chen",
+        "Kehai Chen",
+        "Yang Xiang",
+        "Xuefeng Bai",
+        "Muyun Yang",
+        "Yang Feng",
+        "Tiejun Zhao",
+        "Min Zhang"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.867",
+      "normalized_abstract_sha256": "8d5aea21c5a7d4443e2e134ae3889bdeb20773efebe0de8b1e5102307c12ebe8"
+    },
+    {
+      "doc_id": "2025.findings-acl.517",
+      "url": "https://aclanthology.org/2025.findings-acl.517/",
+      "title": "Explainable Depression Detection in Clinical Interviews with Personalized Retrieval-Augmented Generation",
+      "authors": [
+        "Linhai Zhang",
+        "Ziyang Gao",
+        "Deyu Zhou",
+        "Yulan He"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.517",
+      "normalized_abstract_sha256": "664c1eff6adeee3c6ec849fe200a1b789ed52751e8575395d916a5ca2fbd0aca"
+    },
+    {
+      "doc_id": "2025.findings-acl.1201",
+      "url": "https://aclanthology.org/2025.findings-acl.1201/",
+      "title": "Pruning General Large Language Models into Customized Expert Models",
+      "authors": [
+        "Yiran Zhao",
+        "Guizhen Chen",
+        "Kenji Kawaguchi",
+        "Lidong Bing",
+        "Wenxuan Zhang"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.1201",
+      "normalized_abstract_sha256": "c68bef35e6ac03ca27159c2c54b180c6526ef89244f789492722098ff91f6724"
+    },
+    {
+      "doc_id": "2025.findings-acl.1118",
+      "url": "https://aclanthology.org/2025.findings-acl.1118/",
+      "title": "War of Thoughts: Competition Stimulates Stronger Reasoning in Large Language Models",
+      "authors": [
+        "Yibin Chen",
+        "Jinyi Liu",
+        "Yan Zheng",
+        "Yifu Yuan",
+        "Jianye Hao"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.1118",
+      "normalized_abstract_sha256": "1bf9b8e807cbb00e442975a60d9679d4f3ee29e97ddeb5795147f2a45ba0114c"
+    },
+    {
+      "doc_id": "2025.findings-acl.389",
+      "url": "https://aclanthology.org/2025.findings-acl.389/",
+      "title": "Investigating and Enhancing Vision-Audio Capability in Omnimodal Large Language Models",
+      "authors": [
+        "Rui Hu",
+        "Delai Qiu",
+        "Shuyu Wei",
+        "Jiaming Zhang",
+        "Yining Wang",
+        "Shengping Liu",
+        "Jitao Sang"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.389",
+      "normalized_abstract_sha256": "12c57ecaf2123dd1bfad85c267f5588b0f0f7109b23b5ad43e94568398ad973a"
+    },
+    {
+      "doc_id": "2025.findings-acl.1167",
+      "url": "https://aclanthology.org/2025.findings-acl.1167/",
+      "title": "Explain then Rank: Scale Calibration of Neural Rankers Using Natural Language Explanations from LLMs",
+      "authors": [
+        "Puxuan Yu",
+        "Daniel Cohen",
+        "Hemank Lamba",
+        "Joel R. Tetreault",
+        "Alejandro Jaimes"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.1167",
+      "normalized_abstract_sha256": "9920840281eceb077c6b4f3e0aa3340697e1b287b868ece541012957af239c0d"
+    },
+    {
+      "doc_id": "2025.findings-acl.607",
+      "url": "https://aclanthology.org/2025.findings-acl.607/",
+      "title": "Rhetorical Device-Aware Sarcasm Detection with Counterfactual Data Augmentation",
+      "authors": [
+        "Qingqing Hong",
+        "Dongyu Zhang",
+        "Jiayi Lin",
+        "Dapeng Yin",
+        "Shuyue Zhu",
+        "Junli Wang"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.607",
+      "normalized_abstract_sha256": "b4ea273784cc40b490eb616721f4ed4bf94c631aa969b10ef601bdd687e640f4"
+    },
+    {
+      "doc_id": "2025.findings-acl.194",
+      "url": "https://aclanthology.org/2025.findings-acl.194/",
+      "title": "The Two Paradigms of LLM Detection: Authorship Attribution vs. Authorship Verification",
+      "authors": [
+        "Janek Bevendorff",
+        "Matti Wiegmann",
+        "Emmelie Richter",
+        "Martin Potthast",
+        "Benno Stein"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.194",
+      "normalized_abstract_sha256": "11d603bb6cad8396270f2b93fa23cdefb61259cfacca64b907a7248077f0e3fc"
+    },
+    {
+      "doc_id": "2025.findings-acl.698",
+      "url": "https://aclanthology.org/2025.findings-acl.698/",
+      "title": "IDEA: Enhancing the Rule Learning Ability of Large Language Model Agent through Induction, Deduction, and Abduction",
+      "authors": [
+        "Kaiyu He",
+        "Mian Zhang",
+        "Shuo Yan",
+        "Peilin Wu",
+        "Zhiyu Zoey Chen"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.698",
+      "normalized_abstract_sha256": "d2a6c5a0b913be3a124fb7f2095c84076e75d9feb6e541a009d608140d4731b4"
+    },
+    {
+      "doc_id": "2025.findings-acl.682",
+      "url": "https://aclanthology.org/2025.findings-acl.682/",
+      "title": "I see what you mean: Co-Speech Gestures for Reference Resolution in Multimodal Dialogue",
+      "authors": [
+        "Esam Ghaleb",
+        "Bulat Khaertdinov",
+        "Asli Ozyurek",
+        "Raquel Fernández"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.682",
+      "normalized_abstract_sha256": "a8b04ed11f7443da616393b7b54a35b1b84724169a468377576fe31e58f550f8"
+    },
+    {
+      "doc_id": "2025.findings-acl.897",
+      "url": "https://aclanthology.org/2025.findings-acl.897/",
+      "title": "Visualising Policy-Reward Interplay to Inform Zeroth-Order Preference Optimisation of Large Language Models",
+      "authors": [
+        "Alessio Galatolo",
+        "Zhenbang Dai",
+        "Katie Winkle",
+        "Meriem Beloucif"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.897",
+      "normalized_abstract_sha256": "26d14be98ba5611b79bc1d18dbee1e54ed804115cde81983bfbd724588362385"
+    },
+    {
+      "doc_id": "2025.findings-acl.791",
+      "url": "https://aclanthology.org/2025.findings-acl.791/",
+      "title": "FedDQC: Data Quality Control in Federated Instruction-tuning of Large Language Models",
+      "authors": [
+        "Yaxin Du",
+        "Rui Ye",
+        "Fengting Yuchi",
+        "Wanru Zhao",
+        "Jingjing Qu",
+        "Yanfeng Wang",
+        "Siheng Chen"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.791",
+      "normalized_abstract_sha256": "72db1b11af13d3471e224961f7bfca9617f6874b5c0f82092b66e9833190cea4"
+    },
+    {
+      "doc_id": "2025.findings-acl.1074",
+      "url": "https://aclanthology.org/2025.findings-acl.1074/",
+      "title": "Matina: A Culturally-Aligned Persian Language Model Using Multiple LoRA Experts",
+      "authors": [
+        "Sara Bourbour Hosseinbeigi",
+        "MohammadAli SeifKashani",
+        "Javad Seraj",
+        "Fatemeh Taherinezhad",
+        "Ali Nafisi",
+        "Fatemeh Nadi",
+        "Iman Barati",
+        "Hosein Hasani",
+        "Mostafa Amiri",
+        "Mostafa Masoudi"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.1074",
+      "normalized_abstract_sha256": "65c947d438feca1e1963c93e0f95ce47df63eb26c773ff49f3baa88b6a7f5f10"
+    },
+    {
+      "doc_id": "2025.findings-acl.1023",
+      "url": "https://aclanthology.org/2025.findings-acl.1023/",
+      "title": "Multimodal Large Language Models for Text-rich Image Understanding: A Comprehensive Review",
+      "authors": [
+        "Pei Fu",
+        "Tongkun Guan",
+        "Zining Wang",
+        "Zhentao Guo",
+        "Chen Duan",
+        "Hao Sun",
+        "Boming Chen",
+        "Qianyi Jiang",
+        "Jiayao Ma",
+        "Kai Zhou",
+        "Junfeng Luo"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.1023",
+      "normalized_abstract_sha256": "7a633cc1268a4ce6b491d7662ec543e0b0a1796648380bd70dc8ffcfbd067b04"
+    },
+    {
+      "doc_id": "2025.findings-acl.326",
+      "url": "https://aclanthology.org/2025.findings-acl.326/",
+      "title": "Explorer: Scaling Exploration-driven Web Trajectory Synthesis for Multimodal Web Agents",
+      "authors": [
+        "Vardaan Pahuja",
+        "Yadong Lu",
+        "Corby Rosset",
+        "Boyu Gou",
+        "Arindam Mitra",
+        "Spencer Whitehead",
+        "Yu Su",
+        "Ahmed Hassan Awadallah"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.326",
+      "normalized_abstract_sha256": "d9f459a02b7a464d9e1e49579943d1b93d46308c1b00e795c903d2fa1502a2b2"
+    },
+    {
+      "doc_id": "2025.findings-acl.839",
+      "url": "https://aclanthology.org/2025.findings-acl.839/",
+      "title": "The Rise of Darkness: Safety-Utility Trade-Offs in Role-Playing Dialogue Agents",
+      "authors": [
+        "Yihong Tang",
+        "Kehai Chen",
+        "Xuefeng Bai",
+        "Zheng-Yu Niu",
+        "Bo Wang",
+        "Jie Liu",
+        "Min Zhang"
+      ],
+      "doi": "10.18653/v1/2025.findings-acl.839",
+      "normalized_abstract_sha256": "d6fe40b279c3f4b7aef98338af5a5a0ed45927fbf8abff37ce505b2f0063a4ae"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.798",
+      "url": "https://aclanthology.org/2025.findings-emnlp.798/",
+      "title": "Resolving UnderEdit & OverEdit with Iterative & Neighbor-Assisted Model Editing",
+      "authors": [
+        "Bhiman Kumar Baghel",
+        "Emma Jordan",
+        "Zheyuan Ryan Shi",
+        "Xiang Lorraine Li"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.798",
+      "normalized_abstract_sha256": "62cbaf377112a48c5c7e630d2636ee8dba1606426df1f8b04d59c3c76a4e8552"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.56",
+      "url": "https://aclanthology.org/2025.findings-emnlp.56/",
+      "title": "GTA: Supervised-Guided Reinforcement Learning for Text Classification with Large Language Models",
+      "authors": [
+        "Min Zeng",
+        "Jingfei Sun",
+        "Xueyou Luo",
+        "Shiqi Zhang",
+        "Li Xie",
+        "Caiquan Liu",
+        "Xiaoxin Chen"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.56",
+      "normalized_abstract_sha256": "e4f797d1ef420691347dcd9b586a28abe1d017e5dd836ac612f9ee4be6c97d38"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.892",
+      "url": "https://aclanthology.org/2025.findings-emnlp.892/",
+      "title": "DrKGC: Dynamic Subgraph Retrieval-Augmented LLMs for Knowledge Graph Completion across General and Biomedical Domains",
+      "authors": [
+        "Yongkang Xiao",
+        "Sinian Zhang",
+        "Yi Dai",
+        "Huixue Zhou",
+        "Jue Hou",
+        "Jie Ding",
+        "Rui Zhang"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.892",
+      "normalized_abstract_sha256": "dd804a11ae6c661159742bd280e7fcbcab052e63d97bb3780279abd7da0f275b"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.145",
+      "url": "https://aclanthology.org/2025.findings-emnlp.145/",
+      "title": "How Do Large Language Models Perform on PDE Discovery: A Coarse-to-fine Perspective",
+      "authors": [
+        "Xiao Luo",
+        "Changhu Wang",
+        "Yizhou Sun",
+        "Wei Wang"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.145",
+      "normalized_abstract_sha256": "c8b314c1b07f10ecf0854ece1981cf4ffb972fb8a41a08e297d2a4d587814993"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.432",
+      "url": "https://aclanthology.org/2025.findings-emnlp.432/",
+      "title": "VLM Is a Strong Reranker: Advancing Multimodal Retrieval-augmented Generation via Knowledge-enhanced Reranking and Noise-injected Training",
+      "authors": [
+        "Zhanpeng Chen",
+        "Chengjin Xu",
+        "Yiyan Qi",
+        "Xuhui Jiang",
+        "Jian Guo"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.432",
+      "normalized_abstract_sha256": "24a8e0fbdd830996a00703db1c0b128849e8f4c72ba8f682c5eb8a719053d99d"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.711",
+      "url": "https://aclanthology.org/2025.findings-emnlp.711/",
+      "title": "SimBA: Simplifying Benchmark Analysis Using Performance Matrices Alone",
+      "authors": [
+        "Nishant Subramani",
+        "Alfredo Gomez",
+        "Mona T. Diab"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.711",
+      "normalized_abstract_sha256": "1e2a6453de95939f8bf645d247f5a7ece5928ce7eb61f687165c7ef42bcdbb58"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.1371",
+      "url": "https://aclanthology.org/2025.findings-emnlp.1371/",
+      "title": "Does It Run and Is That Enough? Revisiting Text-to-Chart Generation with a Multi-Agent Approach",
+      "authors": [
+        "James Ford",
+        "Anthony Rios"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.1371",
+      "normalized_abstract_sha256": "039e8fbc9e61fcd1be338706edf3e009e36806a87766a4c58c74369872602cec"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.481",
+      "url": "https://aclanthology.org/2025.findings-emnlp.481/",
+      "title": "Hard Negatives, Hard Lessons: Revisiting Training Data Quality for Robust Information Retrieval with LLMs",
+      "authors": [
+        "Nandan Thakur",
+        "Crystina Zhang",
+        "Xueguang Ma",
+        "Jimmy Lin"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.481",
+      "normalized_abstract_sha256": "5b348f4ba05649d7623f16e0e8ccf0464dd4dbb4dadd58129ba5334f3cd6b03e"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.1328",
+      "url": "https://aclanthology.org/2025.findings-emnlp.1328/",
+      "title": "AgentDrug: Utilizing Large Language Models in an Agentic Workflow for Zero-Shot Molecular Editing",
+      "authors": [
+        "Khiem Le",
+        "Ting Hua",
+        "Nitesh V. Chawla"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.1328",
+      "normalized_abstract_sha256": "5de1586d26cb546788915a561f1190d77f9cb30a5df996c4258e50d0f53df519"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.404",
+      "url": "https://aclanthology.org/2025.findings-emnlp.404/",
+      "title": "Temporal Alignment of Time Sensitive Facts with Activation Engineering",
+      "authors": [
+        "Sanjay Govindan",
+        "Maurice Pagnucco",
+        "Yang Song"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.404",
+      "normalized_abstract_sha256": "6897ca4d2ffa342f9d402e4dbd15d9c1e309b8430e1707cecdc49cbc2d2b2551"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.569",
+      "url": "https://aclanthology.org/2025.findings-emnlp.569/",
+      "title": "Beyond Distribution: Investigating Language Models’ Understanding of Sino-Korean Morphemes",
+      "authors": [
+        "Taehee Jeon"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.569",
+      "normalized_abstract_sha256": "4892ccd1711abdc7d259c68410b2b2090bf8122604aa7eedd45b2fa68ab029ed"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.794",
+      "url": "https://aclanthology.org/2025.findings-emnlp.794/",
+      "title": "MDSEval: A Meta-Evaluation Benchmark for Multimodal Dialogue Summarization",
+      "authors": [
+        "Yinhong Liu",
+        "Jianfeng He",
+        "Hang Su",
+        "Ruixue Lian",
+        "Yi Nian",
+        "Jake W. Vincent",
+        "Srikanth Vishnubhotla",
+        "Robinson Piramuthu",
+        "Saab Mansour"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.794",
+      "normalized_abstract_sha256": "3ed9240465f3472a794cde6a4867d46b7f67bc67adb54ec65b5b12ef5700fc6b"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.735",
+      "url": "https://aclanthology.org/2025.findings-emnlp.735/",
+      "title": "Adversary-Aware DPO: Enhancing Safety Alignment in Vision Language Models via Adversarial Training",
+      "authors": [
+        "Fenghua Weng",
+        "Jian Lou",
+        "Jun Feng",
+        "Minlie Huang",
+        "Wenjie Wang"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.735",
+      "normalized_abstract_sha256": "01fbc03342e1255e2afe5c27cd0c52407fbe702e56ba35299f915758779657ea"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.968",
+      "url": "https://aclanthology.org/2025.findings-emnlp.968/",
+      "title": "Semantic-Aware Action Space Compression via LLM-DRL Synergy for Efficient Task-oriented Dialogue Policy Exploration",
+      "authors": [
+        "Yangyang Zhao",
+        "Ben Niu",
+        "Yuxuan Tan",
+        "Shihan Wang",
+        "Libo Qin"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.968",
+      "normalized_abstract_sha256": "c41bfac4b764e9f6dee99aafc0c3756e03ba8889eea7dd04b833cc73ab46b1ba"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.1080",
+      "url": "https://aclanthology.org/2025.findings-emnlp.1080/",
+      "title": "Simulating Identity, Propagating Bias: Abstraction and Stereotypes in LLM-Generated Text",
+      "authors": [
+        "Pia Sommerauer",
+        "Giulia Rambelli",
+        "Tommaso Caselli"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.1080",
+      "normalized_abstract_sha256": "cd5b569e731a9d59d67ce43bc7afb332b9722f2d2751526347ee90e52dbb8c93"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.121",
+      "url": "https://aclanthology.org/2025.findings-emnlp.121/",
+      "title": "Measuring Sycophancy of Language Models in Multi-turn Dialogues",
+      "authors": [
+        "Jiseung Hong",
+        "Grace Byun",
+        "Seungone Kim",
+        "Kai Shu"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.121",
+      "normalized_abstract_sha256": "c7c6f5242b1b87a6603bc508b3060a3fe483ecae9f80bfeee2e0dcddea671da1"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.896",
+      "url": "https://aclanthology.org/2025.findings-emnlp.896/",
+      "title": "When Instructions Multiply: Measuring and Estimating LLM Capabilities of Multiple Instructions Following",
+      "authors": [
+        "Keno Harada",
+        "Yudai Yamazaki",
+        "Masachika Taniguchi",
+        "Edison Marrese-Taylor",
+        "Takeshi Kojima",
+        "Yusuke Iwasawa",
+        "Yutaka Matsuo"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.896",
+      "normalized_abstract_sha256": "ecf3165f9200e546c5c0fb345d41e024f18c3883a773982de80d6092c161b97d"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.1089",
+      "url": "https://aclanthology.org/2025.findings-emnlp.1089/",
+      "title": "Feel the Difference? A Comparative Analysis of Emotional Arcs in Real and LLM-Generated CBT Sessions",
+      "authors": [
+        "Xiaoyi Wang",
+        "Jiwei Zhang",
+        "Guangtao Zhang",
+        "Honglei Guo"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.1089",
+      "normalized_abstract_sha256": "20b9031280b8293b9fa1789ff130beb2c9e30534df34345ab951c4957ef6e10c"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.959",
+      "url": "https://aclanthology.org/2025.findings-emnlp.959/",
+      "title": "Sparsifying Mamba",
+      "authors": [
+        "An Wang",
+        "Ruobing Xie",
+        "Shuaipeng Li",
+        "Xingwu Sun",
+        "Zhanhui Kang"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.959",
+      "normalized_abstract_sha256": "dd0ff6df7b35450676ee92f373393d6941c2dfd01f39111109b6f93aab62bebd"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.515",
+      "url": "https://aclanthology.org/2025.findings-emnlp.515/",
+      "title": "FIER: Fine-Grained and Efficient KV Cache Retrieval for Long-context LLM Inference",
+      "authors": [
+        "Dongwei Wang",
+        "Zijie Liu",
+        "Song Wang",
+        "Yuxin Ren",
+        "Jianing Deng",
+        "Jingtong Hu",
+        "Tianlong Chen",
+        "Huanrui Yang"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.515",
+      "normalized_abstract_sha256": "1c736f7c0c52bd405b94d4919a906c3e5fdb9d1b66106324c84fae393e7cd57d"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.1072",
+      "url": "https://aclanthology.org/2025.findings-emnlp.1072/",
+      "title": "LLM Agents at the Roundtable: A Multi-Perspective and Dialectical Reasoning Framework for Essay Scoring",
+      "authors": [
+        "Jinhee Jang",
+        "Ayoung Moon",
+        "Minkyoung Jung",
+        "YoungBin Kim",
+        "Seung Jin Lee"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.1072",
+      "normalized_abstract_sha256": "8b259eb772a63ae9fc6dc8272dfdc4a5d1d7630136f99c1f784dc85969e1028b"
+    },
+    {
+      "doc_id": "2025.findings-emnlp.758",
+      "url": "https://aclanthology.org/2025.findings-emnlp.758/",
+      "title": "Coherence of Argumentative Dialogue Snippets: A New Method for Large Scale Evaluation with an Application to Inference Anchoring Theory",
+      "authors": [
+        "Paul Piwek",
+        "Jacopo Amidei",
+        "Svetlana Stoyanchev"
+      ],
+      "doi": "10.18653/v1/2025.findings-emnlp.758",
+      "normalized_abstract_sha256": "c610f905051aec465100df4a2d0ebb8b0962fd12e2b6c3e1aa3c2f5aac02ac7e"
+    },
+    {
+      "doc_id": "2025.findings-naacl.60",
+      "url": "https://aclanthology.org/2025.findings-naacl.60/",
+      "title": "RAMQA: A Unified Framework for Retrieval-Augmented Multi-Modal Question Answering",
+      "authors": [
+        "Yang Bai",
+        "Christan Grant",
+        "Daisy Zhe Wang"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.60",
+      "normalized_abstract_sha256": "c776bacd9f254543acb1bfab3f16541eb0b80310097969297daf7d51978cf586"
+    },
+    {
+      "doc_id": "2025.findings-naacl.61",
+      "url": "https://aclanthology.org/2025.findings-naacl.61/",
+      "title": "MultiCAT: Multimodal Communication Annotations for Teams",
+      "authors": [
+        "Adarsh Pyarelal",
+        "John M Culnan",
+        "Ayesha Qamar",
+        "Meghavarshini Krishnaswamy",
+        "Yuwei Wang",
+        "Cheonkam Jeong",
+        "Chen Chen",
+        "Md Messal Monem Miah",
+        "Shahriar Hormozi",
+        "Jonathan Tong",
+        "Ruihong Huang"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.61",
+      "normalized_abstract_sha256": "a6facc077f4cf9a558f2e852eeebb8e29ae9dd092c6647a60a5a12189071b8f4"
+    },
+    {
+      "doc_id": "2025.findings-naacl.3",
+      "url": "https://aclanthology.org/2025.findings-naacl.3/",
+      "title": "MedOdyssey: A Medical Domain Benchmark for Long Context Evaluation Up to 200K Tokens",
+      "authors": [
+        "Yongqi Fan",
+        "Hongli Sun",
+        "Kui Xue",
+        "Xiaofan Zhang",
+        "Shaoting Zhang",
+        "Tong Ruan"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.3",
+      "normalized_abstract_sha256": "71e9b0b4993e8970723e5e32cdef773a7e1c908a258a94c91beb6e16cdd0e328"
+    },
+    {
+      "doc_id": "2025.findings-naacl.256",
+      "url": "https://aclanthology.org/2025.findings-naacl.256/",
+      "title": "Lost in the Distance: Large Language Models Struggle to Capture Long-Distance Relational Knowledge",
+      "authors": [
+        "Meiyun Wang",
+        "Takeshi Kojima",
+        "Yusuke Iwasawa",
+        "Yutaka Matsuo"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.256",
+      "normalized_abstract_sha256": "7bbbf0e17672198a7cd9a26fe36f44259930b759536379adfc72479f115273ce"
+    },
+    {
+      "doc_id": "2025.findings-naacl.156",
+      "url": "https://aclanthology.org/2025.findings-naacl.156/",
+      "title": "WaterSeeker: Pioneering Efficient Detection of Watermarked Segments in Large Documents",
+      "authors": [
+        "Leyi Pan",
+        "Aiwei Liu",
+        "Yijian Lu",
+        "Zitian Gao",
+        "Yichen Di",
+        "Lijie Wen",
+        "Irwin King",
+        "Philip S. Yu"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.156",
+      "normalized_abstract_sha256": "caee4c5ab4651482a3c58eff13550c219749d95eecb6fcac223c23b89934abe0"
+    },
+    {
+      "doc_id": "2025.findings-naacl.286",
+      "url": "https://aclanthology.org/2025.findings-naacl.286/",
+      "title": "On the Feasibility of In-Context Probing for Data Attribution",
+      "authors": [
+        "Cathy Jiao",
+        "Weizhen Gao",
+        "Aditi Raghunathan",
+        "Chenyan Xiong"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.286",
+      "normalized_abstract_sha256": "a286f8a33aa5868d6ca8e5c76f5dfafb072e6acf34afbd53bc82a508d6989498"
+    },
+    {
+      "doc_id": "2025.findings-naacl.210",
+      "url": "https://aclanthology.org/2025.findings-naacl.210/",
+      "title": "Large Language Models are Easily Confused: A Quantitative Metric, Security Implications and Typological Analysis",
+      "authors": [
+        "Yiyi Chen",
+        "Qiongxiu Li",
+        "Russa Biswas",
+        "Johannes Bjerva"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.210",
+      "normalized_abstract_sha256": "550904d2bd4720e8b87d3b87afead2509e3e2439097263558193380ca0e88c0d"
+    },
+    {
+      "doc_id": "2025.findings-naacl.81",
+      "url": "https://aclanthology.org/2025.findings-naacl.81/",
+      "title": "LayAlign: Enhancing Multilingual Reasoning in Large Language Models via Layer-Wise Adaptive Fusion and Alignment Strategy",
+      "authors": [
+        "Zhiwen Ruan",
+        "Yixia Li",
+        "He Zhu",
+        "Longyue Wang",
+        "Weihua Luo",
+        "Kaifu Zhang",
+        "Yun Chen",
+        "Guanhua Chen"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.81",
+      "normalized_abstract_sha256": "ccc032fe661e88f0c87f4f04bd6f81588bfc6ac113291aa9c992b8e255197738"
+    },
+    {
+      "doc_id": "2025.findings-naacl.283",
+      "url": "https://aclanthology.org/2025.findings-naacl.283/",
+      "title": "Induction Heads as an Essential Mechanism for Pattern Matching in In-context Learning",
+      "authors": [
+        "Joy Crosbie",
+        "Ekaterina Shutova"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.283",
+      "normalized_abstract_sha256": "20a083acdaa12514b3664b3ba86b5945069907b122487c34266507a613d143c4"
+    },
+    {
+      "doc_id": "2025.findings-naacl.195",
+      "url": "https://aclanthology.org/2025.findings-naacl.195/",
+      "title": "Taxonomy and Analysis of Sensitive User Queries in Generative AI Search System",
+      "authors": [
+        "Hwiyeol Jo",
+        "Taiwoo Park",
+        "Hyunwoo Lee",
+        "Nayoung Choi",
+        "Changbong Kim",
+        "Ohjoon Kwon",
+        "Donghyeon Jeon",
+        "Eui-Hyeon Lee",
+        "Kyoungho Shin",
+        "Sun Suk Lim",
+        "Kyungmi Kim",
+        "Jihye Lee",
+        "Sun Kim"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.195",
+      "normalized_abstract_sha256": "0d1662fd4822f585e014a960502e495d84af6b399e3f7bd2f158c7742e96a00e"
+    },
+    {
+      "doc_id": "2025.findings-naacl.37",
+      "url": "https://aclanthology.org/2025.findings-naacl.37/",
+      "title": "Lost in Overlap: Exploring Logit-based Watermark Collision in LLMs",
+      "authors": [
+        "Yiyang Luo",
+        "Ke Lin",
+        "Chao Gu",
+        "Jiahui Hou",
+        "Lijie Wen",
+        "Luo Ping"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.37",
+      "normalized_abstract_sha256": "a65b707becb92bfff8e27b0d0fee839dae1cea4a04b145b6b8b58176194d6bbc"
+    },
+    {
+      "doc_id": "2025.findings-naacl.29",
+      "url": "https://aclanthology.org/2025.findings-naacl.29/",
+      "title": "Audio Description Generation in the Era of LLMs and VLMs: A Review of Transferable Generative AI Technologies",
+      "authors": [
+        "Yingqiang Gao",
+        "Lukas Fischer",
+        "Alexa Lintner",
+        "Sarah Ebling"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.29",
+      "normalized_abstract_sha256": "76468ba245587f76fc9ca0a17c684297c3157db3cd4eb8aac7a2d9d02a932298"
+    },
+    {
+      "doc_id": "2025.findings-naacl.187",
+      "url": "https://aclanthology.org/2025.findings-naacl.187/",
+      "title": "RATSD: Retrieval Augmented Truthfulness Stance Detection from Social Media Posts Toward Factual Claims",
+      "authors": [
+        "Zhengyuan Zhu",
+        "Zeyu Zhang",
+        "Haiqi Zhang",
+        "Chengkai Li"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.187",
+      "normalized_abstract_sha256": "8b107ed48900cf0cda663286bde585768c5be1ee3dec7958f4a2eeac9bb7e6ea"
+    },
+    {
+      "doc_id": "2025.findings-naacl.461",
+      "url": "https://aclanthology.org/2025.findings-naacl.461/",
+      "title": "Unsupervised Sentence Representation Learning with Syntactically Aligned Negative Samples",
+      "authors": [
+        "Zhilan Wang",
+        "Zekai Zhi",
+        "Rize Jin",
+        "Kehui Song",
+        "He Wang",
+        "Da-Jung Cho"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.461",
+      "normalized_abstract_sha256": "5a204cb1d99d8fe9710b9c335efb4b71aa0e1bcab6c16f8eef727c9e7933085f"
+    },
+    {
+      "doc_id": "2025.findings-naacl.380",
+      "url": "https://aclanthology.org/2025.findings-naacl.380/",
+      "title": "BanNERD: A Benchmark Dataset and Context-Driven Approach for Bangla Named Entity Recognition",
+      "authors": [
+        "Md. Motahar Mahtab",
+        "Faisal Ahamed Khan",
+        "Md. Ekramul Islam",
+        "Md. Shahad Mahmud Chowdhury",
+        "Labib Imam Chowdhury",
+        "Sadia Afrin",
+        "Hazrat Ali",
+        "Mohammad Mamun Or Rashid",
+        "Nabeel Mohammed",
+        "Mohammad Ruhul Amin"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.380",
+      "normalized_abstract_sha256": "db59ce35495fa082e2de6caa1ca794412cef8862478def6220ff6539e538b92c"
+    },
+    {
+      "doc_id": "2025.findings-naacl.68",
+      "url": "https://aclanthology.org/2025.findings-naacl.68/",
+      "title": "In-Context Example Selection via Similarity Search Improves Low-Resource Machine Translation",
+      "authors": [
+        "Armel Randy Zebaze",
+        "Benoît Sagot",
+        "Rachel Bawden"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.68",
+      "normalized_abstract_sha256": "98b6e2b1f51184884e48bf0db9df23a3c9865acf475173bf06bceb92865dcabe"
+    },
+    {
+      "doc_id": "2025.findings-naacl.4",
+      "url": "https://aclanthology.org/2025.findings-naacl.4/",
+      "title": "Can LLMs Learn Macroeconomic Narratives from Social Media?",
+      "authors": [
+        "Almog Gueta",
+        "Amir Feder",
+        "Zorik Gekhman",
+        "Ariel Goldstein",
+        "Roi Reichart"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.4",
+      "normalized_abstract_sha256": "2535a40aaa10eff418391c7af469ec80c2ad0975c1626f380e04d1f6f1935bef"
+    },
+    {
+      "doc_id": "2025.findings-naacl.271",
+      "url": "https://aclanthology.org/2025.findings-naacl.271/",
+      "title": "A Practical Examination of AI-Generated Text Detectors for Large Language Models",
+      "authors": [
+        "Brian Tufts",
+        "Xuandong Zhao",
+        "Lei Li"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.271",
+      "normalized_abstract_sha256": "d0fc7a68aaf766b5cb2458eca6f4c24e7e5d865f06e12827758a597c13215ea7"
+    },
+    {
+      "doc_id": "2025.findings-naacl.15",
+      "url": "https://aclanthology.org/2025.findings-naacl.15/",
+      "title": "Enhancing Visual-Language Modality Alignment in Large Vision Language Models via Self-Improvement",
+      "authors": [
+        "Xiyao Wang",
+        "Jiuhai Chen",
+        "Zhaoyang Wang",
+        "Yuhang Zhou",
+        "Yiyang Zhou",
+        "Huaxiu Yao",
+        "Tianyi Zhou",
+        "Tom Goldstein",
+        "Parminder Bhatia",
+        "Taha Kass-Hout",
+        "Furong Huang",
+        "Cao Xiao"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.15",
+      "normalized_abstract_sha256": "84a80b50ef57c0fcc11879f6ac7fc62ddcbebe48375566b60ac7ebc5b7505549"
+    },
+    {
+      "doc_id": "2025.findings-naacl.213",
+      "url": "https://aclanthology.org/2025.findings-naacl.213/",
+      "title": "Improving Pre-trained Language Models with Knowledge Enhancement and Filtering Framework",
+      "authors": [
+        "Qi Zhao",
+        "Qi Song",
+        "Tian Xie",
+        "Haiyue Zhang",
+        "Hongyu Yang",
+        "Xiangyang Li"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.213",
+      "normalized_abstract_sha256": "2e71f6cabe3c3cb94ccf7c751ec5eefa1c8548e87d02cd5514ef2bac31e82713"
+    },
+    {
+      "doc_id": "2025.findings-naacl.41",
+      "url": "https://aclanthology.org/2025.findings-naacl.41/",
+      "title": "Do Not Design, Learn: A Trainable Scoring Function for Uncertainty Estimation in Generative LLMs",
+      "authors": [
+        "Duygu Nur Yaldiz",
+        "Yavuz Faruk Bakman",
+        "Baturalp Buyukates",
+        "Chenyang Tao",
+        "Anil Ramakrishna",
+        "Dimitrios Dimitriadis",
+        "Jieyu Zhao",
+        "Salman Avestimehr"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.41",
+      "normalized_abstract_sha256": "1bd1cce12a10f174ea24050ea0f292548142533ef2597a64deeab16b351fd250"
+    },
+    {
+      "doc_id": "2025.findings-naacl.57",
+      "url": "https://aclanthology.org/2025.findings-naacl.57/",
+      "title": "CoPERLex: Content Planning with Event-based Representations for Legal Case Summarization",
+      "authors": [
+        "Santosh T.Y.S.S",
+        "Youssef Farag",
+        "Matthias Grabmair"
+      ],
+      "doi": "10.18653/v1/2025.findings-naacl.57",
+      "normalized_abstract_sha256": "5c37608e5b23ae8bd36122337b670eff625437a2e64113e03740eab45e9956f0"
     }
-  ]
+  ],
+  "expansion": {
+    "sample": "20 previously unused complete abstracts per Findings volume (ACL, EMNLP, NAACL).",
+    "random_seed": 20251207,
+    "selection": "Python Random shuffled each volume's numerically ordered paper IDs. Took the first 20 with a nonempty abstract after excluding the original papers and normalized sentence matches in the original test set and bundled training corpora.",
+    "annotation": "Codex read the abstracts and directly marked acronym mentions, verbatim long forms, and explicit same-sentence links. No project system predictions were used.",
+    "original_papers": 24
+  },
+  "extension": {
+    "sample": "22 additional complete abstracts per Findings volume (ACL, EMNLP, NAACL).",
+    "random_seed": 20261207,
+    "selection": "Python Random shuffled each volume's numerically ordered paper IDs. Took the first 22 with a nonempty abstract after excluding the 84 earlier papers and normalized sentence matches in the earlier test set and bundled training corpora. Selection was independent of model scores and acronym counts.",
+    "annotation": "Codex read the abstracts and directly marked acronym mentions, verbatim long forms, and explicit same-sentence links. No project system predictions were used.",
+    "prior_papers": 84
+  }
 }

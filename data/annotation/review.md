@@ -1,6 +1,29 @@
 # Tester guide
 
-## Run the bundled test
+## Answer key
+
+The answer key covers 1,080 sentences from 150 published abstracts. We
+reconciled Oscar Lin’s highlights with the earlier manually reviewed Codex
+labels for the original 172 sentences. Codex directly annotated the remaining
+908 sentences across two expansions without seeing project system predictions.
+Those labels await human review.
+The [raw annotations](../raw/held-out-cs.json) store the character spans.
+The [prepared JSONL](../processed/held-out-cs.jsonl) is the input for scoring.
+The [label sheet](held-out-cs-labels.csv) shows the source and labels for every
+sentence. Empty label cells indicate an empty list of annotations.
+The [annotated PDF](../../output/pdf/held-out-cs-labels.pdf) shows the labels
+in each complete abstract.
+
+Mark complete abbreviation tokens, including plural endings. The key excludes
+model version identifiers and abbreviations embedded in hyphenated compounds.
+Mark a whole hyphenated short form when the authors explicitly define it and
+it fits in one token, as in `QC-NLI`.
+Link a definition when both spans occur in the same sentence. For example,
+FinGEAR is marked as an abbreviation, and its cross-sentence definition is
+outside the pair evaluation. When the author states an unusual definition
+explicitly, keep the phrase as printed.
+
+## Run the test
 
 From the repository root, install the dependencies and the spaCy English model
 once, then open the comparison menu.
@@ -17,13 +40,5 @@ python3 src/compare_systems.py
 
 Option **3** loads the three trained CRFs included in `models/`.
 
-To score your own labels with the saved CRFs, [prepare your JSON file](../../README.md#use-your-own-articles),
-then select the resulting JSONL in option **3**.
-
-## Spot-check the labels (optional)
-
-Open the [raw annotations](../raw/held-out-cs.json) in a text editor. Pick a
-sentence, read its `text`, and check that the marked abbreviations and long forms
-match what the sentence says. Check that each pair connects the right two spans.
-If something looks wrong, note the sentence `id` and what should change.
-[JSON example](../../README.md#write-annotations-as-json).
+If you edit the raw annotations, run `python3 src/prepare_data.py`, choose
+**Prepare dataset**, and select `held-out-cs.json` before scoring again.
