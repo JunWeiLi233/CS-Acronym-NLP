@@ -1,100 +1,170 @@
 # Abbreviation and Definition Extraction
 
-Extracts pairs such as `NLP` → `natural language processing` from scientific
-text. This NYU Fall 2026 NLP course project compares RGCAL with seven baselines.
+This NYU Fall 2026 NLP project finds abbreviations and their expansions in
+scientific text, such as `NLP` → `natural language processing`.
 
 ## Quick start
 
-Install the dependencies and the English spaCy model from the repository root.
+From the repository root, install the dependencies and the English spaCy model.
 
 ```bash
 python3 -m pip install -r requirements.txt spacy
 python3 -m spacy download en_core_web_sm
 ```
 
-To reproduce the [final held-out results](#final-held-out-results), open the
-comparison menu and select **option 3**, then **`held-out-cs.jsonl`**.
-
-```bash
-python3 src/compare_systems.py
-```
-
-| Menu option | What it does |
-| --- | --- |
-| **1. Bundled SDU development split** | Trains the three CRFs on 2,956 sentences and scores all seven systems on 740 development sentences. |
-| **2. Split your dataset** | Splits your processed data, trains on one split, and scores on the other. Sentences with the same `doc_id` stay together. |
-| **3. Test with bundled SDU training data** | Uses the three saved CRFs to score all seven systems on the held-out CS dataset or your own labeled JSONL. |
-| **4. Choose training and test datasets** | Fits on the selected training file and scores on the separate test file. |
-
-Option 3 writes scores and predictions to `results/<dataset>-comparison.json`.
-Repeat runs get numbered filenames. Options 1 and 3 also score RGCAL when its
-saved checkpoint is available.
-
-Run `python3 src/predict.py` to select a saved CRF, or pass `--model rules`
-to run the rule-based predictor directly.
+Extract abbreviations from a passage with the rule-based predictor.
 
 ```bash
 python3 src/predict.py --model rules --text "Natural language processing (NLP) is useful."
 ```
 
-Use `--file document.txt` to read a text file or `--show-labels` to see token labels.
+Use `--file document.txt` to read a text file or `--show-labels` to inspect
+token labels. Run `python3 src/predict.py` to choose a bundled checkpoint.
+
+## Held-out CS results
+
+Micro F1 on 1,080 sentences from 150 CS abstracts. The trained systems in
+this table use the combined English MACRONYM checkpoints from the matched
+80/20 experiment.
+
+| System | Abbreviation F1 | Long-form F1 | Definition-pair F1 |
+| --- | ---: | ---: | ---: |
+| Majority baseline | 0.0000 | 0.0000 | 0.0000 |
+| Heuristic baseline | 0.8790 | 0.0000 | 0.0000 |
+| Regex | 0.8683 | 0.8499 | 0.8472 |
+| Schwartz–Hearst + propagation | 0.7962 | **0.9280** | **0.9277** |
+| Plain CRF | 0.9060 | 0.8638 | 0.8602 |
+| CRF + Schwartz–Hearst features | 0.9080 | 0.9179 | 0.9149 |
+| CRF + Kaggle lexicon | 0.9065 | 0.8675 | 0.8621 |
+| RGCAL | **0.9122** | 0.9228 | 0.9221 |
+
+RGCAL led abbreviation detection. For definition pairs, it found 219 correct
+links and made eight false links. Schwartz–Hearst + propagation found 218
+correct links and made four false links, giving it the highest pair F1.
+
+Abbreviation and long-form F1 require exact span matches. Definition-pair F1
+counts each distinct abbreviation and lowercased expansion once per
+document. The evaluator uses RGCAL’s selected links and infers links from
+the predicted labels for the other systems.
+
+### Training splits
+
+The matched runs used seed 13 and assigned shared scientific sentences
+to the same partition. The combined pool adds the prepared English legal
+sentences to the SDU scientific sentences. Records with identical token
+sequences stayed together.
+
+| Dataset | Training sentences | Development sentences |
+| --- | ---: | ---: |
+| SDU | 2,956 | 740 |
+| English MACRONYM | 5,101 | 1,277 |
+
+The standalone CRFs used fixed CRFsuite settings (`c1=0.2`, `c2=0.1`,
+150 iterations, and POS features). Each RGCAL run tuned its linker,
+detector, and boundary cutoffs on its development split.
+
+### Test labels
+
+The set contains 50 abstracts each from ACL, EMNLP, and NAACL Findings 2025,
+with 880 abbreviation mentions and 249 annotated links. The first 24
+abstracts use labels reconciled with Oscar Lin’s annotations. Codex labeled
+the other 126 from the text without seeing system predictions. Those labels
+await human review. [Label sheet](data/annotation/held-out-cs-labels.csv) ·
+[Annotated abstracts](output/pdf/held-out-cs-labels.pdf) ·
+[Review guide](data/annotation/review.md)
+
+<details>
+<summary>Results on the original 24 abstracts</summary>
+
+The original set covers 172 sentences, 125 abbreviation spans, and 31
+definition pairs. The three saved CRFs used 3,696 SDU training sentences.
+
+| System | Abbreviation F1 | Long-form F1 | Pair precision | Pair recall | Pair F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Majority baseline | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| Heuristic baseline | 0.887 | 0.000 | 0.000 | 0.000 | 0.000 |
+| Regex | 0.896 | **0.873** | 1.000 | 0.774 | **0.873** |
+| Schwartz–Hearst + propagation | 0.767 | **0.873** | 1.000 | 0.774 | **0.873** |
+| Plain CRF | 0.946 | 0.689 | 0.724 | 0.677 | 0.700 |
+| CRF + Schwartz–Hearst features | 0.943 | 0.833 | 0.893 | 0.806 | 0.847 |
+| CRF + Kaggle lexicon | **0.947** | 0.689 | 0.724 | 0.677 | 0.700 |
+
+Regex and Schwartz–Hearst each found 24 correct pairs and made no false links.
+The hybrid found the additional pair `S2ORC` → Semantic Scholar Open Research
+Corpus and made three false links.
+
+</details>
 
 ## RGCAL
 
-Rule-Guided Confidence-Aware Linking (RGCAL) keeps the hybrid CRF’s links and
-uses a classifier to score possible definitions for unlinked acronyms. At
-other token positions, RGCAL selects among the hybrid CRF, Regex,
-Schwartz–Hearst, and a capitalization heuristic. A prediction must exceed
-the selected detector’s cutoff.
+Rule-Guided Confidence-Aware Linking starts with the hybrid CRF’s acronym
+and definition links. A classifier scores candidate definitions for
+unlinked acronyms. For remaining acronym candidates, the model applies
+cutoffs to evidence from the hybrid CRF, regex, Schwartz–Hearst, and a
+capitalization heuristic. The bundled checkpoint can also extend the
+boundary of a linked definition.
 
-The default checkpoint, `models/rgcal.pkl`, can extend a linked definition
-while preserving its acronym span.
+![RGCAL architecture](output/diagrams/rgcal-architecture.png)
 
-![Figure 1. RGCAL architecture showing detector evidence, definition linking, acronym detection, and boundary correction](output/diagrams/rgcal-architecture.png)
+[Editable SVG](output/diagrams/rgcal-architecture.svg) · [PDF](output/pdf/rgcal-architecture.pdf) · [Export script](output/diagrams/render_rgcal.py)
 
-[Editable SVG](output/diagrams/rgcal-architecture.svg) · [PDF](output/pdf/rgcal-architecture.pdf) · [PNG/PDF export script](output/diagrams/render_rgcal.py)
+The bundled `models/rgcal.pkl` uses scikit-learn 1.9.1 and the spaCy English
+model 3.8.0. Install the matching versions to load it.
 
 ```bash
-python3 src/predict.py --model rgcal --show-sources --text "Natural language processing (NLP) is useful."
-python3 src/predict.py --model rgcal --file document.txt
+python3 -m pip install scikit-learn==1.9.1
+python3 src/predict.py --model rgcal --file document.txt --show-sources
 ```
 
-Use the shared comparison to score RGCAL alongside the baselines. The report
-stores RGCAL’s selected pairs so the shared evaluator can rescore them.
-Pass a checkpoint path after `--with-rgcal` to evaluate a different saved model.
+## Evaluate the bundled models
+
+This command scores the bundled SDU checkpoints on the 150 held-out CS
+abstracts and writes metrics and predictions to JSON.
 
 ```bash
 python3 src/compare_systems.py --test data/processed/held-out-cs.jsonl --with-rgcal \
-  --output results/held-out-cs-rgcal-comparison.json
-python3 src/evaluate.py --gold data/processed/held-out-cs.jsonl \
-  --pred results/held-out-cs-rgcal-comparison.json --system RGCAL
+  --output results/held-out-cs-sdu-comparison.json
 ```
 
-Use `evaluate_rgcal.py` for candidate diagnostics and linker error analysis.
+For the interactive menu, run `python3 src/compare_systems.py`.
+
+| Option | Evaluation |
+| --- | --- |
+| 1 | Train on the bundled SDU training split and score its development split. |
+| 2 | Split a prepared dataset for training and development, keeping each `doc_id` together. |
+| 3 | Score a prepared test file with the bundled SDU models. |
+| 4 | Train on one prepared dataset and score a separate test file. |
+
+Option 3 writes numbered reports under `results/`. Options 1 and 3 include
+bundled RGCAL when its checkpoint is available. Pass `--with-csit` to add a
+CRF that uses both Schwartz–Hearst and Kaggle lexicon features.
+
+<details>
+<summary>Rescore RGCAL predictions or inspect candidate errors</summary>
 
 ```bash
-python3 src/train_rgcal.py --interactions --model-out models/rgcal-retrained.pkl --report-dir results/rgcal/retraining
-python3 src/evaluate_rgcal.py
+python3 src/evaluate.py --gold data/processed/held-out-cs.jsonl \
+  --pred results/held-out-cs-sdu-comparison.json --system RGCAL
 python3 src/evaluate_rgcal.py --test data/processed/held-out-cs.jsonl
 ```
 
-Training tunes the link cutoff for pair F1 and the detector cutoffs for
-acronym-span F1 on SDU development data. Use `--base-model models/rgcal.pkl`
-to refit only the detector selector. The saved model uses scikit-learn 1.9.1
-and spaCy’s English model 3.8.0. Load it with the same scikit-learn version or
-train a checkpoint in your environment.
+The diagnostic report records candidates, missed links, and selected
+detectors under `results/rgcal/`.
 
-Training caches fold predictions, CRF marginals, and candidate features.
-Evaluation writes scores, missed links, and annotations with detector choices
-and character offsets under `results/rgcal/`.
+</details>
 
 ## Use your own articles
 
-1. Save one JSON file under `data/raw/` using the [format below](#write-annotations-as-json).
-2. Run `python3 src/prepare_data.py`. Choose **Prepare dataset** and select the file.
-   Check the error report if the tool produces a `.partial.jsonl` file.
-3. Run `python3 src/compare_systems.py` and select the resulting JSONL under
-   `data/processed/` using option **2**, **3**, or **4**.
+Save the annotations as `data/raw/articles.json` and convert them to JSONL.
+Then train the CRFs on SDU and score them on your articles.
+
+```bash
+python3 src/prepare_data.py --input data/raw/articles.json --output data/processed/articles.jsonl
+python3 src/compare_systems.py --test data/processed/articles.jsonl
+```
+
+If preprocessing writes `articles.partial.jsonl`, check
+`articles.errors.json` and pass the partial file to the comparison command.
 
 ### Write annotations as JSON
 
@@ -119,23 +189,6 @@ Each pair is `[acronym span index, long-form span index]`. Use `[]` for an empty
 field. For older files without a `pairs` field, the evaluator infers links from
 the spans.
 
-To evaluate the held-out abstracts, follow the
-[tester guide](data/annotation/review.md).
-
-## Train and use a CRF
-
-To train a new model and use it from the command line, run these commands.
-
-```bash
-python3 src/train_crf.py
-python3 src/predict.py --model crf --file document.txt
-```
-
-Training uses the bundled SDU split and saves the model to `models/crf.pkl`.
-Use `--data` for a different processed JSONL, `--with-rules` for Schwartz–Hearst
-features, or `--with-csit` for the CS & IT lexicon. Use `--model-out` to save a
-variant separately and `--model-path` to load it for prediction.
-
 ## Systems
 
 | System | How it works |
@@ -149,23 +202,18 @@ variant separately and `--model-path` to load it for prediction.
 | CRF + Kaggle lexicon | Adds a CS & IT acronym lookup to the plain CRF. |
 | RGCAL | Scores missing links and selects a detector for each remaining acronym candidate. |
 
-The labels are `B-AC` for abbreviations, `B-LF` and `I-LF` for the start and
-continuation of a long form, and `B-O` for other tokens. Span scores require
-exact token boundaries. Pair scores count each distinct abbreviation and
-lowercased definition once per document. RGCAL supplies its selected links.
-For baselines, the evaluator infers links from their labels.
-
-Run `python3 src/compare_systems.py --with-csit` to include an eighth system
-that combines Schwartz–Hearst and lexicon features.
+The BIO labels are `B-AC` for abbreviation tokens, `B-LF` and `I-LF` for
+the start and continuation of a long form, and `B-O` for other tokens.
 
 ## Datasets
 
 | Dataset | Size | Use |
 | --- | ---: | --- |
 | [Main SDU](data/processed/SDU-train-data.partial.jsonl) | 3,696 sentences | Default training and development data |
+| [MACRONYM English](data/raw/macronym/english) | 9,430 sentences | Complete public scientific and legal subsets |
 | [Supplemental SDU](data/processed/SDU22-scientific-extra-training.partial.jsonl) | 455 sentences | Usable training examples from MACRONYM scientific English dev |
 | [Synthetic CS & IT](data/processed/csit-synthetic-training.jsonl) | 348 sentences | Template-based training examples |
-| [Held-out CS abstracts](data/processed/held-out-cs.jsonl) | 172 sentences | Test set from 24 abstracts with reconciled labels |
+| [Held-out CS abstracts](data/processed/held-out-cs.jsonl) | 1,080 sentences | Test set from 150 abstracts with explicit acronym–definition links |
 | AcX Computing Wikipedia | 163 articles | 1,614 document-level acronym types and 403 in-text definition pairs |
 | MACRONYM scientific English dev | 497 sentences | Character offsets for acronyms and definitions in NLP papers |
 | SciAI upstream train | 13,990 sentences | Token spans in scientific text after excluding 16 normalized text matches |
@@ -175,50 +223,67 @@ that combines Schwartz–Hearst and lexicon features.
 Preprocessing rejected [284 main SDU records](data/processed/SDU-train-data.errors.json)
 and [42 supplemental SDU records](data/processed/SDU22-scientific-extra-training.errors.json).
 
-## Final held-out results
+## Train models
 
-The test contains 172 sentences from 24 published abstracts. The
-[answer key](data/processed/held-out-cs.jsonl) has 125 abbreviation spans and
-31 same-sentence definition pairs. We reconciled Oscar Lin’s highlights with
-the earlier manually reviewed Codex labels. The three saved CRFs were trained
-on all 3,696 usable SDU sentences.
-
-| System | Abbreviation F1 | Long-form F1 | Pair precision | Pair recall | Pair F1 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Majority baseline | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
-| Heuristic baseline | 0.887 | 0.000 | 0.000 | 0.000 | 0.000 |
-| Regex | 0.896 | **0.873** | 1.000 | 0.774 | **0.873** |
-| Schwartz–Hearst + propagation | 0.767 | **0.873** | 1.000 | 0.774 | **0.873** |
-| Plain CRF | 0.946 | 0.689 | 0.724 | 0.677 | 0.700 |
-| CRF + Schwartz–Hearst features | 0.943 | 0.833 | 0.893 | 0.806 | 0.847 |
-| CRF + Kaggle lexicon | **0.947** | 0.689 | 0.724 | 0.677 | 0.700 |
-
-Regex and Schwartz–Hearst each found the same 24 correct pairs and made zero
-false links. The hybrid recovered one additional pair, `S2ORC` → Semantic
-Scholar Open Research Corpus, and made three false links. Its loss in
-precision outweighed its gain in recall.
-
-Run the held-out comparison from the command line.
+### Standalone CRFs
 
 ```bash
-python3 src/compare_systems.py --test data/processed/held-out-cs.jsonl \
-  --output results/held-out-cs-comparison.json
+python3 src/train_crf.py --model-out models/crf-retrained.pkl
+python3 src/predict.py --model crf --model-path models/crf-retrained.pkl --file document.txt
 ```
 
-## Dev results
+The trainer defaults to the bundled SDU split. Pass `--data` to use another
+processed JSONL, `--with-rules` to add Schwartz–Hearst features, or
+`--with-csit` to add the CS & IT lexicon.
 
-Run the tuned comparison with CRFsuite and save the scores as JSON.
+### RGCAL
+
+```bash
+python3 src/train_rgcal.py --model-out models/rgcal-retrained.pkl --report-dir results/rgcal/retraining
+```
+
+By default, RGCAL trains and tunes on the bundled SDU split. Pass
+`--train` and `--dev` together for an explicit pair of processed JSONL
+files. Use `--base-model` to refit the detector on the checkpoint’s
+training and development data, or `--interactions` to test linker feature interactions.
+Run `python3 src/train_boundaries.py --help` for boundary correction.
+
+### Train on MACRONYM English
+
+The [public release](https://github.com/amirveyseh/AAAI-22-SDU-shared-task-1-AE/tree/4a8f3b644c2824cf62e06907c8324fedc0941f24/data/english)
+provides 7,544 labeled training sentences, 942 labeled development sentences,
+and 944 unlabeled test sentences across the scientific and legal domains.
+The scientific training split is identical to the raw main SDU dataset.
+Use the combined English training file in place of the bundled SDU file to
+avoid counting those sentences twice.
+
+```bash
+python3 src/prepare_macronym.py
+python3 src/compare_systems.py \
+  --data data/processed/macronym-train.jsonl \
+  --test data/processed/macronym-dev.jsonl \
+  --output results/macronym-english-dev.json
+```
+
+The preparation script produces 6,378 training and 796 development records
+in the project's BIO format. It logs incompatible annotations and excludes
+training sentences that also occur in the public development or test inputs.
+The command fits the standalone CRFs using the public training/development split.
+
+## SDU development results
 
 ```bash
 python3 src/compare_systems.py --backend crfsuite --c1 0.2 --c2 0.1 --output results/dev-comparison.json
 ```
 
-Update the score tables and timeline after checking a run.
-Add `--extra-train data/processed/SDU22-scientific-extra-training.partial.jsonl`
-to test supplemental training on the same development split.
+The split contains 2,956 training and 740 development sentences. The
+evaluator infers reference pairs from the annotated spans. S&H is short
+for Schwartz–Hearst. Adding 455 supplemental sentences with `--extra-train`
+changed pair F1 from 0.813 to 0.807 for the plain CRF and from 0.823 to
+0.821 for the hybrid.
 
-The tables use 2,956 training and 740 development sentences. The scorer
-infers SDU’s reference pairs from the annotated spans. S&H means Schwartz–Hearst.
+<details>
+<summary>Development scores and tuning runs</summary>
 
 ### F1 scores
 
@@ -231,9 +296,6 @@ infers SDU’s reference pairs from the annotated spans. S&H means Schwartz–He
 | CRF | 0.943 | 0.834 | 0.813 |
 | CRF + S&H features | 0.943 | 0.845 | 0.823 |
 | CRF + Kaggle lexicon | 0.941 | 0.831 | 0.810 |
-
-<details>
-<summary>Precision and recall</summary>
 
 ### Precision
 
@@ -259,8 +321,6 @@ infers SDU’s reference pairs from the annotated spans. S&H means Schwartz–He
 | CRF + S&H features | 0.952 | 0.837 | 0.812 |
 | CRF + Kaggle lexicon | 0.954 | 0.823 | 0.796 |
 
-</details>
-
 ### Dev results timeline
 
 | Recorded (UTC) | Leading system | Pair F1 | Training data | CRF settings |
@@ -268,25 +328,17 @@ infers SDU’s reference pairs from the annotated spans. S&H means Schwartz–He
 | 2026-11-24 05:15:40 | CRF + S&H features | 0.817079 | [SDU train split](data/processed/SDU-train-data.partial.jsonl) (2,956) | `--backend crfsuite --c1 0.05 --c2 0.05 --max-iter 150` (POS on) |
 | 2026-11-24 05:15:57 | CRF + S&H features | 0.823416 | [SDU train split](data/processed/SDU-train-data.partial.jsonl) (2,956) | `--backend crfsuite --c1 0.2 --c2 0.1 --max-iter 150` (POS on) |
 
-Adding 455 supplemental SDU sentences changed pair F1 from 0.813 to 0.807 for
-the plain CRF and from 0.823 to 0.821 for the hybrid.
+</details>
 
 ## External benchmarks
 
-The table reports micro F1. The three standalone CRFs used all 3,696 usable SDU
-sentences for training. RGCAL used the 2,956-sentence SDU training split. All
-checkpoints were frozen for evaluation.
+These are micro F1 scores from the bundled SDU checkpoints. The three
+standalone CRFs trained on all 3,696 usable SDU sentences. RGCAL trained
+on the 2,956-sentence split and used boundary correction.
 
-AcX counts each acronym type and in-text pair once per document after case and
-token normalization. MACRONYM uses exact character offsets for all 497
-sentences, including records that did not fit the project’s training format.
-SciAI uses exact token spans, including multi-token acronyms. AcX supplies the
-gold links for pair F1.
-
-The shared comparison and evaluator agreed across all three datasets. For the
-six systems in the table that were tested earlier, all 36 F1 scores and their
-underlying counts matched exactly. The RGCAL row uses the selected boundary
-checkpoint.
+AcX counts distinct acronym types and in-text pairs per document. MACRONYM
+scores exact character spans on all 497 scientific development sentences.
+SciAI scores exact token spans, including multi-token acronyms.
 
 | System | AcX acronym type | AcX pair | MACRONYM acronym | MACRONYM definition | SciAI acronym | SciAI definition |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -299,11 +351,8 @@ checkpoint.
 | CRF + Kaggle lexicon | 0.7337 | 0.4935 | 0.9058 | 0.8034 | 0.8922 | 0.8638 |
 | RGCAL | **0.7376** | 0.5515 | 0.9022 | **0.8203** | **0.8928** | **0.8899** |
 
-RGCAL led definition-span F1 on MACRONYM and SciAI. Schwartz–Hearst led pair
-F1 on AcX.
-
-On the separate SciAI final gold run, the hybrid reached 0.932 acronym F1 and
-0.893 definition F1. On Ab3P, Schwartz–Hearst reached 0.826 pair F1.
+On the separate SciAI final gold run, the hybrid reached 0.932 abbreviation
+F1 and 0.893 definition F1. On Ab3P, Schwartz–Hearst reached 0.826 pair F1.
 
 ## Authors
 
