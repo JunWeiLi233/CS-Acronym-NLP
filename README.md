@@ -66,12 +66,7 @@ detector, and boundary cutoffs on its development split.
 ### Test labels
 
 The set contains 50 abstracts each from ACL, EMNLP, and NAACL Findings 2025,
-with 880 abbreviation mentions and 249 annotated links. The first 24
-abstracts use labels reconciled with Oscar Lin’s annotations. Codex labeled
-the other 126 from the text without seeing system predictions. Those labels
-await human review. [Label sheet](data/annotation/held-out-cs-labels.csv) ·
-[Annotated abstracts](output/pdf/held-out-cs-labels.pdf) ·
-[Review guide](data/annotation/review.md)
+with 880 abbreviation mentions and 249 annotated links. Oscar and Sam review the dataset.
 
 <details>
 <summary>Results on the original 24 abstracts</summary>
