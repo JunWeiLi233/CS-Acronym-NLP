@@ -23,8 +23,13 @@ token labels. Run `python3 src/predict.py` to choose a bundled checkpoint.
 
 ## Held-out CS results
 
-Micro F1 on 1,080 sentences from 150 CS abstracts. The learned systems use
-the deduplicated SDU and MACRONYM English scientific training pool.
+Both tables report micro F1 on the same 1,080 sentences from 150 CS
+abstracts. The four baselines use the same rules in both evaluations.
+
+### SDU + MACRONYM English scientific training
+
+The learned systems used the deduplicated scientific pool. An 80/20 split
+with seed 13 assigned 2,956 sentences to training and 739 to development.
 
 | System | Abbreviation F1 | Long-form F1 | Definition-pair F1 |
 | --- | ---: | ---: | ---: |
@@ -37,23 +42,35 @@ the deduplicated SDU and MACRONYM English scientific training pool.
 | CRF + Kaggle lexicon | 0.9231 | 0.7384 | 0.7323 |
 | RGCAL | **0.9307** | 0.8857 | 0.8847 |
 
-RGCAL had the highest abbreviation F1 and the highest definition-pair F1
-among the learned models. Schwartz–Hearst + propagation led on long forms
-and definition pairs. It recovered 218 correct pairs and made four false
-links, while RGCAL recovered 211 correct pairs and made 18 false links.
+### AcX-only training
+
+The learned systems used the AcX Computing Wikipedia split of 130 training
+articles (4,915 sentences) and 33 development articles (1,468 sentences).
+
+| System | Abbreviation F1 | Long-form F1 | Definition-pair F1 |
+| --- | ---: | ---: | ---: |
+| Majority baseline | 0.0000 | 0.0000 | 0.0000 |
+| Heuristic baseline | 0.8790 | 0.0000 | 0.0000 |
+| Regex | 0.8683 | 0.8499 | 0.8472 |
+| Schwartz–Hearst + propagation | 0.7962 | **0.9280** | **0.9277** |
+| Plain CRF | 0.8986 | 0.6786 | 0.6615 |
+| CRF + Schwartz–Hearst features | 0.9013 | 0.8246 | 0.8028 |
+| CRF + Kaggle lexicon | 0.8912 | 0.6785 | 0.6527 |
+| RGCAL | **0.9092** | 0.9114 | 0.9021 |
+
+RGCAL had the highest abbreviation F1 in both tables. Its definition-pair
+F1 rose from 0.8847 with the scientific training pool to 0.9021 with AcX.
+Schwartz–Hearst + propagation led on long-form and definition-pair F1 in
+both evaluations.
 
 Abbreviation and long-form F1 require exact span matches. Definition-pair F1
 counts each distinct abbreviation and lowercased expansion once per
 document. The evaluator uses RGCAL’s selected links and infers links from
 the predicted labels for the other systems.
 
-### Training split
-
-An 80/20 split with seed 13 assigned 2,956 of the 3,695 unique scientific
-sentences to training and 739 to development. The standalone CRFs used
-fixed CRFsuite settings (`c1=0.2`, `c2=0.1`, 150 iterations, and POS
-features). RGCAL tuned its linker, detector, and boundary cutoffs on the
-development split.
+Both runs used the same CRFsuite settings for the standalone models
+(`c1=0.2`, `c2=0.1`, 150 iterations, and POS features). RGCAL tuned its
+linker, detector, and boundary cutoffs on each run’s development split.
 
 ### Test labels
 
@@ -282,24 +299,7 @@ For RGCAL, pass the AcX files as `--train` and `--dev` to both
 `train_rgcal.py` and `train_boundaries.py`. Use separate checkpoint paths
 for the AcX models.
 
-#### AcX-only results
-
-The learned models used AcX training articles and tuned RGCAL on the AcX
-development articles. AcX development F1 uses the original article-level
-annotations. The CS columns report micro F1 on the same 150 held-out abstracts
-used in the main experiment.
-
-| System | AcX dev acronym-type F1 | AcX dev inline-pair F1 | Held-out CS abbreviation F1 | Held-out CS long-form F1 | Held-out CS definition-pair F1 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Regex | 0.7245 | 0.5693 | 0.8683 | 0.8499 | 0.8472 |
-| Schwartz–Hearst + propagation | 0.2837 | 0.7368 | 0.7962 | 0.9280 | 0.9277 |
-| Plain CRF | 0.7670 | 0.5634 | 0.8986 | 0.6786 | 0.6615 |
-| CRF + Schwartz–Hearst features | 0.7644 | 0.6531 | 0.9013 | 0.8246 | 0.8028 |
-| CRF + Kaggle lexicon | 0.7740 | 0.5352 | 0.8912 | 0.6785 | 0.6527 |
-| RGCAL | 0.7817 | 0.7013 | 0.9092 | 0.9114 | 0.9021 |
-
-RGCAL led the AcX-trained models on definition-pair F1. On held-out CS,
-Schwartz–Hearst + propagation had the highest definition-pair F1 overall.
+[Held-out CS scores for AcX-only training](#acx-only-training)
 
 ### Train on MACRONYM English (scientific and legal)
 
