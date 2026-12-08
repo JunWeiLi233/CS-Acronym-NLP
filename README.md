@@ -323,7 +323,46 @@ in the project's BIO format. It logs incompatible annotations and excludes
 training sentences that also occur in the public development or test inputs.
 The command fits the standalone CRFs using the public training/development split.
 
-## SDU development results
+## Development-set evaluation
+
+Each table reports micro F1 on the 20% development split for its training
+run. RGCAL used that split to tune its cutoffs.
+
+### SDU + MACRONYM English scientific development set
+
+The development set contains 739 sentences from the deduplicated
+scientific training pool.
+
+| System | Abbreviation F1 | Long-form F1 | Definition-pair F1 |
+| --- | ---: | ---: | ---: |
+| Majority baseline | 0.0000 | 0.0000 | 0.0000 |
+| Heuristic baseline | 0.8927 | 0.0000 | 0.0000 |
+| Regex | 0.8492 | 0.6757 | 0.6567 |
+| Schwartz–Hearst + propagation | 0.7351 | 0.7654 | 0.7212 |
+| Plain CRF | 0.9321 | 0.8389 | 0.8197 |
+| CRF + Schwartz–Hearst features | 0.9324 | 0.8600 | 0.8336 |
+| CRF + Kaggle lexicon | 0.9324 | 0.8380 | 0.8181 |
+| RGCAL | **0.9405** | **0.8673** | **0.8427** |
+
+### AcX development set
+
+The development set contains 1,468 sentences from 33 Wikipedia articles.
+The scores below use the projected BIO spans and explicit sentence pairs.
+With the original article-level AcX annotations, RGCAL scored 0.7817
+acronym-type F1 and 0.7013 inline-pair F1.
+
+| System | Abbreviation F1 | Long-form F1 | Definition-pair F1 |
+| --- | ---: | ---: | ---: |
+| Majority baseline | 0.0000 | 0.0000 | 0.0000 |
+| Heuristic baseline | 0.7785 | 0.0000 | 0.0000 |
+| Regex | 0.8115 | 0.5333 | 0.6179 |
+| Schwartz–Hearst + propagation | 0.3566 | 0.5990 | **0.7971** |
+| Plain CRF | 0.8705 | 0.5149 | 0.6250 |
+| CRF + Schwartz–Hearst features | 0.8663 | 0.5933 | 0.7218 |
+| CRF + Kaggle lexicon | 0.8762 | 0.5149 | 0.5937 |
+| RGCAL | **0.8885** | **0.6175** | 0.7571 |
+
+## Earlier SDU-only development results
 
 ```bash
 python3 src/compare_systems.py --backend crfsuite --c1 0.2 --c2 0.1 --output results/dev-comparison.json
