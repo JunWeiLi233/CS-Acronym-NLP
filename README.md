@@ -23,9 +23,8 @@ token labels. Run `python3 src/predict.py` to choose a bundled checkpoint.
 
 ## Held-out CS results
 
-Micro F1 on 1,080 sentences from 150 CS abstracts. The trained systems in
-this table use the combined English MACRONYM checkpoints from the matched
-80/20 experiment.
+Micro F1 on 1,080 sentences from 150 CS abstracts. The learned systems use
+the deduplicated SDU and MACRONYM English scientific training pool.
 
 | System | Abbreviation F1 | Long-form F1 | Definition-pair F1 |
 | --- | ---: | ---: | ---: |
@@ -33,35 +32,28 @@ this table use the combined English MACRONYM checkpoints from the matched
 | Heuristic baseline | 0.8790 | 0.0000 | 0.0000 |
 | Regex | 0.8683 | 0.8499 | 0.8472 |
 | Schwartz–Hearst + propagation | 0.7962 | **0.9280** | **0.9277** |
-| Plain CRF | 0.9060 | 0.8638 | 0.8602 |
-| CRF + Schwartz–Hearst features | 0.9080 | 0.9179 | 0.9149 |
-| CRF + Kaggle lexicon | 0.9065 | 0.8675 | 0.8621 |
-| RGCAL | **0.9122** | 0.9228 | 0.9221 |
+| Plain CRF | 0.9231 | 0.7353 | 0.7308 |
+| CRF + Schwartz–Hearst features | 0.9240 | 0.8782 | 0.8723 |
+| CRF + Kaggle lexicon | 0.9231 | 0.7384 | 0.7323 |
+| RGCAL | **0.9307** | 0.8857 | 0.8847 |
 
-RGCAL led abbreviation detection. For definition pairs, it found 219 correct
-links and made eight false links. Schwartz–Hearst + propagation found 218
-correct links and made four false links, giving it the highest pair F1.
+RGCAL had the highest abbreviation F1 and the highest definition-pair F1
+among the learned models. Schwartz–Hearst + propagation led on long forms
+and definition pairs. It recovered 218 correct pairs and made four false
+links, while RGCAL recovered 211 correct pairs and made 18 false links.
 
 Abbreviation and long-form F1 require exact span matches. Definition-pair F1
 counts each distinct abbreviation and lowercased expansion once per
 document. The evaluator uses RGCAL’s selected links and infers links from
 the predicted labels for the other systems.
 
-### Training splits
+### Training split
 
-The matched runs used seed 13 and assigned shared scientific sentences
-to the same partition. The combined pool adds the prepared English legal
-sentences to the SDU scientific sentences. Records with identical token
-sequences stayed together.
-
-| Dataset | Training sentences | Development sentences |
-| --- | ---: | ---: |
-| SDU | 2,956 | 740 |
-| English MACRONYM | 5,101 | 1,277 |
-
-The standalone CRFs used fixed CRFsuite settings (`c1=0.2`, `c2=0.1`,
-150 iterations, and POS features). Each RGCAL run tuned its linker,
-detector, and boundary cutoffs on its development split.
+An 80/20 split with seed 13 assigned 2,956 of the 3,695 unique scientific
+sentences to training and 739 to development. The standalone CRFs used
+fixed CRFsuite settings (`c1=0.2`, `c2=0.1`, 150 iterations, and POS
+features). RGCAL tuned its linker, detector, and boundary cutoffs on the
+development split.
 
 ### Test labels
 
@@ -243,7 +235,23 @@ files. Use `--base-model` to refit the detector on the checkpoint’s
 training and development data, or `--interactions` to test linker feature interactions.
 Run `python3 src/train_boundaries.py --help` for boundary correction.
 
-### Train on MACRONYM English
+### Prepare one scientific training pool
+
+The bundled SDU and MACRONYM English scientific training files contain the
+same raw records. This command verifies that they match and writes one
+scientific training pool to `data/processed/sdu-macronym-scientific-train.jsonl`.
+It keeps one record per case-folded token sequence and checks that duplicate
+records agree on their labels.
+
+```bash
+python3 src/prepare_macronym.py --scientific-only
+```
+
+The resulting pool contains 3,695 sentences. Use it as `--data` when
+training the standalone CRFs. The official development splits and the
+held-out CS test set are separate from this pool.
+
+### Train on MACRONYM English (scientific and legal)
 
 The [public release](https://github.com/amirveyseh/AAAI-22-SDU-shared-task-1-AE/tree/4a8f3b644c2824cf62e06907c8324fedc0941f24/data/english)
 provides 7,544 labeled training sentences, 942 labeled development sentences,
