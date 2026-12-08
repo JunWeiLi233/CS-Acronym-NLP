@@ -251,6 +251,56 @@ The resulting pool contains 3,695 sentences. Use it as `--data` when
 training the standalone CRFs. The official development splits and the
 held-out CS test set are separate from this pool.
 
+### Train on AcX Computing Wikipedia
+
+Use the annotation CSV and article texts from the AcX release linked under
+[Sources](#sources). Preparation matches annotated acronym spellings and
+in-text definitions to tokens. It writes the project’s BIO labels and
+explicit same-sentence pairs. The original article-level references are
+kept for evaluation.
+
+```bash
+python3 src/prepare_acx.py --annotations complete_user_annotations.csv \
+  --documents documents --output-dir data/processed/acx
+```
+
+The 80/20 split keeps articles intact and uses seed 13. It has 130 training
+articles (4,915 sentences) and 33 development articles (1,468 sentences).
+Preparation drops a training sentence if it also appears in development.
+The projected BIO spans come from string matches to article-level
+annotations and may miss or mislabel individual mentions.
+
+Fit the standalone CRFs on AcX and score the development split.
+
+```bash
+python3 src/compare_systems.py --data data/processed/acx/train.jsonl \
+  --test data/processed/acx/dev.jsonl --backend crfsuite --c1 0.2 --c2 0.1 \
+  --output results/acx-projected-dev.json
+```
+
+For RGCAL, pass the AcX files as `--train` and `--dev` to both
+`train_rgcal.py` and `train_boundaries.py`. Use separate checkpoint paths
+for the AcX models.
+
+#### AcX-only results
+
+The learned models used AcX training articles and tuned RGCAL on the AcX
+development articles. AcX development F1 uses the original article-level
+annotations. The CS columns report micro F1 on the same 150 held-out abstracts
+used in the main experiment.
+
+| System | AcX dev acronym-type F1 | AcX dev inline-pair F1 | Held-out CS abbreviation F1 | Held-out CS long-form F1 | Held-out CS definition-pair F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Regex | 0.7245 | 0.5693 | 0.8683 | 0.8499 | 0.8472 |
+| Schwartz–Hearst + propagation | 0.2837 | 0.7368 | 0.7962 | 0.9280 | 0.9277 |
+| Plain CRF | 0.7670 | 0.5634 | 0.8986 | 0.6786 | 0.6615 |
+| CRF + Schwartz–Hearst features | 0.7644 | 0.6531 | 0.9013 | 0.8246 | 0.8028 |
+| CRF + Kaggle lexicon | 0.7740 | 0.5352 | 0.8912 | 0.6785 | 0.6527 |
+| RGCAL | 0.7817 | 0.7013 | 0.9092 | 0.9114 | 0.9021 |
+
+RGCAL led the AcX-trained models on definition-pair F1. On held-out CS,
+Schwartz–Hearst + propagation had the highest definition-pair F1 overall.
+
 ### Train on MACRONYM English (scientific and legal)
 
 The [public release](https://github.com/amirveyseh/AAAI-22-SDU-shared-task-1-AE/tree/4a8f3b644c2824cf62e06907c8324fedc0941f24/data/english)
