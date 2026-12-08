@@ -52,7 +52,7 @@ while preserving its acronym span.
 
 ![Figure 1. RGCAL architecture showing detector evidence, definition linking, acronym detection, and boundary correction](output/diagrams/rgcal-architecture.png)
 
-[Editable SVG](output/diagrams/rgcal-architecture.svg) · [Matplotlib source](output/diagrams/render_rgcal.py)
+[Editable SVG](output/diagrams/rgcal-architecture.svg) · [PDF](output/pdf/rgcal-architecture.pdf) · [PNG/PDF export script](output/diagrams/render_rgcal.py)
 
 ```bash
 python3 src/predict.py --model rgcal --show-sources --text "Natural language processing (NLP) is useful."
